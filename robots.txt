@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# SITE-URL: after hosting, run tools/set-site-url.py to add the Sitemap line.
