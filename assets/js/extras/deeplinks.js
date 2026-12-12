@@ -16,6 +16,7 @@
   const parse = (hash) => { const m = /^#lab-([a-z0-9-]{1,40})$/.exec(hash); if (!m) return 0; const i = slugs.indexOf(m[1]); if (i > -1) return i + 1; const n = /^[1-9]\d{0,2}$/.test(m[1]) ? Number(m[1]) : 0; return n >= 1 && n <= total ? n : 0; };
   const shown = () => { const m = /Lab (\d+) of/.exec(count.textContent); return m ? Number(m[1]) : 1; };
   let userMoved = false;       // do not touch the URL until the visitor actually uses the deck
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => labs.addEventListener(ev, () => { userMoved = true; }, { passive: true, capture: true }));
   let fromHash = false;        // the next change came from the URL, so do not write it back
 
   const open = (n) => {
@@ -25,7 +26,7 @@
 
   new MutationObserver(() => {
     if (fromHash) { fromHash = false; return; }
-    if (!userMoved) { userMoved = true; }
+    if (!userMoved) return;      // first render / automatic changes must not put #lab-... in the address bar
     history.replaceState(null, '', `#lab-${slugs[shown() - 1]}`);                     // replace, never push: Back button stays sane
   }).observe(count, { childList: true, characterData: true, subtree: true });
 
