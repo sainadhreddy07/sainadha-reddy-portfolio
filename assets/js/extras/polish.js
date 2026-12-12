@@ -1,25 +1,43 @@
-/* Polish: (1) header name = Home: quick scroll to the top, clean URL. (2) Subtle tilt on the hero code window (mouse only, off for reduced motion). Remove this <script> tag to drop both. */
+/* Polish: (1) in-page links (name = Home, menu, buttons): quick scroll, clean URL. (2) Subtle tilt on the hero code window (mouse only, off for reduced motion). Remove this <script> tag to drop both. */
 (() => {
   'use strict';
-  /* ---- 1. Brand = Home: fixed ~0.7 s scroll to the top (the browser's own smooth scroll takes many seconds on a long page) and no #top in the address bar ---- */
+  /* ---- 1. In-page links (name = Home, menu, hero buttons): fixed ~0.7 s scroll and a clean address bar.
+         The browser's own smooth scroll takes many seconds on a long page, and would add #top / #about to the URL. ---- */
   try {
-    const brand = document.querySelector('a.brand[href="#top"]');
-    if (brand) brand.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // let "open in new tab" etc. work
-      e.preventDefault();
-      const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
-      const html = document.documentElement, from = window.scrollY;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || from < 4) { window.scrollTo(0, 0); clean(); return; }
+    const html = document.documentElement;
+    const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+    const scrollTo = (to) => {
+      const from = window.scrollY;
+      if (reduce() || Math.abs(to - from) < 4) { window.scrollTo(0, to); return; }
       const dur = 700, t0 = performance.now(), prev = html.style.scrollBehavior;
       html.style.scrollBehavior = 'auto';                       // otherwise every scrollTo below would itself be smoothed
       const step = (now) => {
         const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-        window.scrollTo(0, Math.round(from * (1 - ease)));
-        if (k < 1) requestAnimationFrame(step); else { html.style.scrollBehavior = prev; clean(); }
+        window.scrollTo(0, Math.round(from + (to - from) * ease));
+        if (k < 1) requestAnimationFrame(step); else html.style.scrollBehavior = prev;
       };
       requestAnimationFrame(step);
+    };
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // let "open in new tab" etc. work
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.classList.contains('skip-link')) return;
+      const h = a.getAttribute('href');
+      if (h.length < 2 || h.startsWith('#lab-') || h === '#toggle-goatcounter') return;   // lab deep links and other special hashes keep their own handling
+      let target = null;
+      if (h === '#top') { /* top of page */ } else { try { target = document.querySelector(h); } catch (_) { return; } if (!target) return; }
+      e.preventDefault();
+      let y = 0;
+      if (target) {
+        const cs = getComputedStyle(html), pad = parseFloat(cs.scrollPaddingTop) || 0, mar = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - Math.max(pad, mar)));
+      }
+      scrollTo(y); clean();
+      if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }   // keyboard users land where they scrolled
     });
-  } catch (e) { console.error('[portfolio extra: home link] switched off:', e.message); }
+  } catch (e) { console.error('[portfolio extra: in-page links] switched off:', e.message); }
+
   /* ---- 2. Hero tilt ---- */
   try {
     const vis = document.querySelector('.hero-visual'), win = vis && vis.querySelector('.code-window');
