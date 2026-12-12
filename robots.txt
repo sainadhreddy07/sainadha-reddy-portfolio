@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 # SITE-URL: after hosting, run tools/set-site-url.py to add the Sitemap line.
+Sitemap: https://sainadhreddy07.github.io/sainadha-reddy-portfolio/sitemap.xml
