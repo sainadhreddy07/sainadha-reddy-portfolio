@@ -381,3 +381,81 @@ a.contact-row:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 button.contact-row{width:100%;font:inherit;color:inherit;cursor:pointer}
 button.contact-row:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 button.contact-row:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+
+/* ===== R28 labs: slide-sized cards (inside the deck) + details pop-up ===== */
+.project-list{align-items:stretch}                                         /* every slide takes the tallest slide's height, so nothing jumps */
+.project-list .project{grid-template-columns:minmax(0,1fr)}
+.project-list .project > *{min-width:0}
+@media (min-width:40rem){.project-list .project:not(.no-visual){grid-template-columns:minmax(12rem,.42fr) minmax(0,.58fr)}}
+.project-list .project-visual{border-bottom:1px solid var(--line);border-right:0;padding:var(--space-5)}
+@media (min-width:40rem){.project-list .project-visual{border-bottom:0;border-right:1px solid var(--line)}}
+.project-list .project-body{display:flex;flex-direction:column;justify-content:center;gap:var(--space-3);padding:var(--space-5)}
+.project-list .project-body h3{margin:0}
+.project-blurb{margin:0;color:var(--text-2);font-size:var(--fs-lab-body);line-height:1.7}
+.tag-more{color:var(--accent);border-color:var(--accent-line);background:transparent;cursor:pointer;min-height:2rem;min-width:2.75rem;padding-inline:.6rem}
+.tag-more:hover{background:var(--accent-soft)}
+.tag-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tag-more-item{display:contents}
+.project-tags .tag[hidden]{display:none}
+.project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin-top:var(--space-2)}
+
+.frm.lab-dlg{width:min(54rem,calc(100vw - 1rem));height:fit-content;max-height:calc(100dvh - 1rem)}
+.lab-dlg .res-head{align-items:flex-start}
+.lab-dlg-titles{min-width:0}
+.lab-dlg-titles .project-category{margin:0 0 var(--space-1)}
+.frm.lab-dlg .res-title{font-size:var(--fs-h3);line-height:1.3}
+.lab-dlg-scroll{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:var(--space-1)}
+.lab-dlg-grid{display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}
+@media (min-width:44rem){.lab-dlg-grid:not(.no-visual){grid-template-columns:minmax(14rem,.8fr) minmax(0,1.2fr)}}
+.lab-dlg .project-visual{border:1px solid var(--line);border-radius:var(--radius-sm);align-self:start}
+.lab-dlg-text{display:grid;gap:var(--space-3);align-content:start;min-width:0}
+.lab-dlg-text > p{margin:0;color:var(--text-2);font-size:var(--fs-lab-body);line-height:1.7}
+.lab-dlg-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-5);padding-top:var(--space-3);border-top:1px solid var(--line)}
+
+/* ===== R29 contact details: 2px smaller (text, icons, boxes). Scoped to #contact only. ===== */
+#contact .contact-label{font-size:calc(var(--fs-xs) - 2px)}
+#contact .contact-value{font-size:clamp(.8125rem,3.4vw,.9375rem)}
+#contact .contact-hint{font-size:calc(var(--fs-sm) - 2px)}
+#contact .contact-go{font-size:calc(1.25rem - 2px)}
+#contact .contact-icon{width:calc(2.5rem - 2px);height:calc(2.5rem - 2px)}
+#contact .contact-icon svg{width:calc(1.15rem - 2px);height:calc(1.15rem - 2px)}
+#contact .contact-row{min-height:calc(4.5rem - 2px)}
+#contact .res-note{font-size:calc(var(--fs-sm) - 2px)}
+#contact .res-v5 .contact-label,#contact .contact-layout .resume-card.res-v5 .contact-label{font-size:calc(clamp(1.15rem,2.2vw,1.6rem) - 2px)}
+#contact .res-btn.is-tile{font-size:calc(var(--fs-xs) - 2px);min-height:calc(4.75rem - 2px)}
+#contact .res-btn.is-tile svg{width:calc(1.25rem - 2px);height:calc(1.25rem - 2px)}
+
+/* ===== R29 header: 8 sections. Wider bar (name further left, links further right); name and links -1px, search -2px. ===== */
+.brand-word{font-size:calc(var(--fs-sm) - 1px)}
+.brand-mark{width:calc(2.25rem - 1px);height:calc(2.25rem - 1px);font-size:calc(var(--fs-xs) - 1px)}
+.primary-nav a{font-size:calc(var(--fs-sm) - 1px)}
+.search-pill{font-size:calc(var(--fs-sm) - 2px);min-height:calc(2.75rem - 2px);width:calc(min(10rem,36vw) - 2px)}
+.search-pill .icon{width:calc(1.1rem - 2px);height:calc(1.1rem - 2px)}
+@media (max-width:63.99rem){.search-pill{width:calc(min(10rem,40vw) - 2px)}}
+@media (max-width:47.99rem){.search-pill{width:calc(2.75rem - 2px);height:calc(2.75rem - 2px)}}
+@media (min-width:72rem){.site-header .header-inner.container{width:calc(100% - 2 * clamp(1rem,2vw,2.25rem));max-width:none}}
+@media (min-width:72rem) and (max-width:79.99rem){.primary-nav ul{gap:.5rem}.brand-word{letter-spacing:.06em}.search-pill{width:calc(7.5rem - 2px)}.search-pill-kbd{display:none}}   /* 1152-1279px: 8 links must not touch the search pill */
+.tag-toggle-item{display:contents}
+button.tag-more{cursor:pointer;background:transparent;min-height:1.75rem;padding-inline:.6rem}
+button.tag-more:hover{background:var(--accent-soft)}
+.project-tags .tag[hidden]{display:none}
+
+/* ===== R30 View details button: 2px smaller, hand cursor, hover motion ===== */
+.lab-open{cursor:pointer;font-size:calc(var(--fs-sm) - 2px);min-height:calc(2.875rem - 2px);padding-inline:calc(1.5rem - 2px);transition:transform .2s var(--ease),box-shadow .2s ease,background .2s ease,filter .2s ease}
+.lab-open span[aria-hidden]{transition:transform .25s var(--ease)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .lab-open:hover,.lab-open:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px -6px var(--accent)}
+  .lab-open:hover span[aria-hidden],.lab-open:focus-visible span[aria-hidden]{transform:translateX(5px)}
+  .lab-open:active{transform:translateY(0) scale(.97);box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){.lab-open,.lab-open span[aria-hidden]{transition:none}.lab-open:hover span[aria-hidden]{transform:none}}
+
+/* ===== R31 labs deck: bottom border no longer clipped, narrower cards, smaller dots ===== */
+.deck-viewport{padding-block:6px;margin-block:-6px}                       /* room for the card's border/shadow at fractional heights and browser zoom; margins cancel it, layout unchanged */
+#lab-deck{max-width:60rem;margin-inline:auto}                              /* narrower cards, centred */
+.deck-dot{width:2.5rem;height:2.5rem}                                      /* was 2.75rem; still a comfortable tap target */
+.deck-dot::before{width:.5625rem;height:.5625rem}                          /* was .625rem (-10%) */
+.deck-dot[aria-current="true"]::before{width:1.575rem}                     /* was 1.75rem (-10%) */
+
+/* ===== R32 deck depth: fade only. The old scale(.94) shrank the scrollable width, so the LAST slide could not scroll fully into place. ===== */
+@keyframes deck-depth{0%{opacity:.35;filter:saturate(.6)}35%,65%{opacity:1;filter:none}100%{opacity:.35;filter:saturate(.6)}}

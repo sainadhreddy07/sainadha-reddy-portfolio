@@ -26,6 +26,7 @@
       }
       if (t.matches('.cf-open,.contact-btn')) return send('open-visitors-form', 'Opened the Visitors Form');
       if (t.matches('.frm-out') && t.closest('.frm:not(.map-dlg)')) return send('form-open-in-new-tab', 'Visitors Form in a new tab');
+      if (t.matches('.lab-open')) { const h = t.closest('[data-slug]'); return send('lab-open-' + ((h && h.dataset.slug) || 'x'), 'Opened lab details: ' + ((h && h.dataset.slug) || '')); }
       if (t.matches('.share-lab,.copy-link')) return send('share-lab-link', 'Shared a lab link');
       if (t.id === 'footer-share' || t.closest('#footer-share')) return send('share-site', 'Shared the site: ' + (t.getAttribute('aria-label') || '').replace(/ \(opens.*/, ''));
       if (/^https?:/i.test(href) && t.hostname && t.hostname !== location.hostname) {

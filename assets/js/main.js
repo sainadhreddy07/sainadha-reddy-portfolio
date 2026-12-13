@@ -199,12 +199,32 @@
     }
   };
 
+  /* Labs. Every lab is a slide-sized card: diagram on the left; category, title, one short blurb, a few tags and the
+     View details button on the right. That button is the only way in to the pop-up (extras/labs.js), which holds the links and Share. The pop-up reuses the same
+     helpers through window.PortfolioLabs, so the card and the pop-up can never drift apart. */
+  const labSlug = (project, i) => (typeof project.slug === 'string' && /^[a-z0-9-]{1,40}$/.test(project.slug) ? project.slug : String(i + 1));
+  const labBlurb = (project) => {                       // short line for the card: blurb from content.js, else the first sentence of the summary
+    if (typeof project.blurb === 'string' && project.blurb.trim()) return project.blurb.trim();
+    const text = String(project.summary || '').trim();
+    const first = (/^.+?[.!?](\s|$)/.exec(text) || [text])[0].trim();
+    return first.length > 150 ? first.slice(0, 147).replace(/\s+\S*$/, '') + '…' : first;
+  };
+  const SHARE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  const shareButton = () => {
+    const button = el('button', 'project-link is-secondary copy-link share-lab', undefined, { type: 'button', 'aria-label': 'Share this lab', title: 'Share this lab' });
+    button.innerHTML = SHARE_ICON;                      // fixed string, no content.js text involved
+    return button;
+  };
+  window.PortfolioLabs = { visual: (key) => (VISUALS[key] ? VISUALS[key]() : null), link: externalLink, slug: labSlug, shareButton };
+
   const renderProjects = () => {
     const host = $('#project-list');
     if (!host) return;
 
-    (content.projects || []).forEach((project) => {
-      const card = el('article', 'card project');      // no data-reveal: cards live inside the scroller, which reveals as a whole
+    (content.projects || []).forEach((project, index) => {
+      const slug = labSlug(project, index);
+      const card = el('article', 'card project', undefined, { id: `lab-${slug}`, 'data-slug': slug });
+      card.dataset.search = [project.category, project.title, project.summary, (project.points || []).join(' '), (project.tags || []).join(' ')].join(' ');   // search (Spotlight) reads this, since the card itself only shows the short blurb
 
       const build = VISUALS[project.visual];
       let visual = null;                                  // no diagram -> no empty left pane; the text uses the full width
@@ -216,25 +236,39 @@
       }
 
       const body = el('div', 'project-body');
-      body.append(el('p', 'project-category', project.category || 'SELECTED WORK'), el('h3', '', project.title || 'Project'), el('p', '', project.summary || ''));
+      body.append(el('p', 'project-category', project.category || 'SELECTED WORK'), el('h3', '', project.title || 'Project'), el('p', 'project-blurb', labBlurb(project)));
 
-      if (Array.isArray(project.points) && project.points.length) {
-        const points = el('ul', 'project-points');
-        project.points.forEach((point) => points.append(el('li', '', point)));
-        body.append(points);
-      }
       if (Array.isArray(project.tags) && project.tags.length) {
-        const tags = el('ul', 'project-tags', undefined, { 'aria-label': 'Technologies used' });
-        project.tags.forEach((tag) => tags.append(el('li', 'tag', tag)));
+        const MAX = 4;                                       // first 4 tags show; "+N" expands the rest in place (and "Less" folds them back)
+        const extra = project.tags.length - MAX;
+        const tags = el('ul', 'project-tags', undefined, { 'aria-label': 'Main technologies' });
+        const hiddenTags = [];
+        project.tags.forEach((tag, ti) => {
+          const li = el('li', 'tag', tag);
+          if (ti >= MAX) { li.hidden = true; hiddenTags.push(li); }
+          tags.append(li);
+        });
+        if (extra > 0) {
+          const more = el('li', 'tag-toggle-item');
+          const toggle = el('button', 'tag tag-more', `+${extra}`, { type: 'button', 'aria-expanded': 'false', 'aria-label': `Show ${extra} more technologies` });
+          toggle.addEventListener('click', () => {
+            const open = toggle.getAttribute('aria-expanded') !== 'true';
+            hiddenTags.forEach((li) => { li.hidden = !open; });
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? 'Less' : `+${extra}`;
+            toggle.setAttribute('aria-label', open ? 'Show fewer technologies' : `Show ${extra} more technologies`);
+          });
+          more.append(toggle);
+          tags.append(more);
+        }
         body.append(tags);
       }
 
-      const links = el('div', 'project-links');
-      if (isHttps(project.link || '')) links.append(externalLink('project-link', project.linkLabel || 'View repository', project.link));
-      (project.relatedLinks || []).forEach((item) => {
-        if (isHttps(item.url || '')) links.append(externalLink('project-link is-secondary', item.label || 'Related repository', item.url));
-      });
-      if (links.childNodes.length) body.append(links);
+      const actions = el('div', 'project-actions');
+      const open = el('button', 'btn btn-primary lab-open', undefined, { type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `View details: ${project.title || 'this lab'}` });
+      open.append('View details ', el('span', '', '→', { 'aria-hidden': 'true' }));
+      actions.append(open);
+      body.append(actions);
 
       if (visual) card.append(visual);
       card.append(body);
@@ -338,7 +372,7 @@
   /* Labs slide deck. Everything is generated from content.js, so adding a lab there adds a slide,
      a dot and the "Lab X of Y" count automatically. Slides use native scroll-snap (swipe on touch,
      trackpad, buttons, dots, arrow keys). Vertical page scrolling is never intercepted.
-     The deck's height follows the slide on screen, so short slides leave no empty space. */
+     All slides share one height (the tallest), so the section never jumps while sliding. */
   const initLabDeck = () => {
     const deck = $('#lab-deck');
     const viewport = $('#deck-viewport');
@@ -374,7 +408,6 @@
       prev.setAttribute('aria-disabled', String(index === 0));
       next.setAttribute('aria-disabled', String(index === total - 1));
       dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
-      viewport.style.height = `${slides[index].offsetHeight}px`;
     };
     const goTo = (i) => {
       index = Math.max(0, Math.min(total - 1, i));
@@ -391,7 +424,7 @@
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        viewport.scrollTop = 0;
+        if (viewport.scrollTop) viewport.scrollTop = 0;     // only when needed: writing scrollTop even as 0 cancels a running smooth scroll
         if (target !== null) { if (Math.abs(viewport.scrollLeft - offsetOf(target)) < 2) target = null; return; }
         const step = total > 1 ? offsetOf(1) : viewport.clientWidth;
         const i = Math.max(0, Math.min(total - 1, Math.round(viewport.scrollLeft / step)));
@@ -410,7 +443,7 @@
     // Tabbing to a link on another slide brings that slide into view
     viewport.addEventListener('focusin', (event) => {
       const i = slides.indexOf(event.target.closest('.project'));
-      if (i > -1 && i !== index) { index = i; render(); viewport.scrollTop = 0; }
+      if (i > -1 && i !== index) { index = i; render(); if (viewport.scrollTop) viewport.scrollTop = 0; }
     });
 
     // Keep the height (and position) right when text re-wraps, fonts load or the window is resized

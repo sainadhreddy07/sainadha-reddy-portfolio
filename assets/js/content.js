@@ -150,7 +150,7 @@ window.PORTFOLIO_CONTENT = {
     { state: 'Holding', items: [
       { name: 'Microsoft Certified: Azure Fundamentals', meta: 'AZ-900 · Mar 2022' },
       { name: 'Cisco Certified Network Associate', meta: 'CCNA · Feb 2024 to Feb 2027' },
-      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'Dec 2026 to Dec 2028' }
+      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'HCTAO-004 · Dec 2026 to Dec 2028' }
     ]},
     // { state: 'Scheduled', items: [
     //   { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'Dec 2026', date: '2026-12-10' }   // date = exam day, 'YYYY-MM-DD'. Countdown (days) shows for Scheduled items only
@@ -167,6 +167,7 @@ window.PORTFOLIO_CONTENT = {
     {
       category: 'MULTI-CLOUD INFRASTRUCTURE',
       slug: 'multi-cloud',
+      blurb: 'A common Terraform foundation across Azure, AWS and Google Cloud, with separate state per cloud and plan/apply run through Azure Pipelines.',
       title: 'General multi-cloud infrastructure provisioning',
       summary: 'Built a common multi-cloud infrastructure foundation across Azure, AWS, and Google Cloud, starting with an Azure DevOps pipeline and provider-specific Terraform state. The wider lab work was also exercised through GitHub Actions and Jenkins deployment workflows, using federated identity for cloud access.',
       points: [
@@ -183,6 +184,7 @@ window.PORTFOLIO_CONTENT = {
     {
       category: 'MODULAR INFRASTRUCTURE AS CODE',
       slug: 'modules',
+      blurb: 'The multi-cloud build refactored into reusable Terraform modules, with remote state and federated access on all three clouds.',
       title: 'Multi-cloud infrastructure provisioning at modular level',
       summary: 'Refined the multi-cloud build into reusable Terraform components and provider-specific stacks. The Azure configuration separates networking, security, compute, and load-balancer concerns into modules, while the three cloud deployments use remote state and federated access patterns.',
       points: [
@@ -199,6 +201,7 @@ window.PORTFOLIO_CONTENT = {
     {
       category: 'SELF-HOSTED AUTOMATION ENVIRONMENT',
       slug: 'runner',
+      blurb: 'A RHEL 10 host set up as a GitHub Actions self-hosted runner, with Terraform and the Azure, AWS and Google Cloud CLIs installed.',
       title: 'RHEL 10 self-hosted runner for infrastructure deployment',
       summary: 'Prepared a RHEL 10 host as a local automation environment, registered it successfully as a GitHub Actions self-hosted runner, and installed Terraform and the Azure, AWS, and Google Cloud command-line tools. The setup supports hands-on work with self-hosted execution and cloud deployment workflows.',
       points: [
@@ -215,6 +218,7 @@ window.PORTFOLIO_CONTENT = {
     {
       category: 'CROSS-LAB · ENTERPRISE-STYLE ARCHITECTURE PATTERN',
       slug: 'multi-region',
+      blurb: 'Reusable GitHub Actions workflows plus an AWS multi-region Terraform build for Mumbai and Singapore, with variable-driven capacity.',
       title: 'Reusable workflows with variable-driven multi-region capacity',
       summary: 'This architecture pattern brings together two implemented parts of the lab journey: reusable GitHub Actions workflow entry points for Azure, AWS, and GCP, and an AWS multi-region Terraform build using a shared regional module for Mumbai and Singapore. The regional topology accepts variable-driven instance counts, NAT Gateway placement, and optional cross-region peering. These are related hands-on implementations, not a single production deployment.',
       points: [
