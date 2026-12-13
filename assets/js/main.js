@@ -196,6 +196,14 @@
       pair.append(node('Mumbai', 'ap-south-1'), el('span', 'region-link', 'VPC peering'), node('Singapore', 'ap-southeast-1'));
       diagram.append(pair, el('div', 'box box-accent', 'instance_count_per_region = var.instance_count_per_region'));
       return diagram;
+    },
+    'gcp-regions': () => {
+      const diagram = el('div', 'diagram');
+      const pair = el('div', 'region-pair');
+      const node = (name, code) => { const box = el('div', 'box region-node'); box.append(el('strong', '', name), el('small', '', code)); return box; };
+      pair.append(node('Mumbai', 'asia-south1'), el('span', 'region-link', 'VPC peering'), node('Singapore', 'asia-southeast1'));
+      diagram.append(pair, el('div', 'box box-accent', 'GitHub OIDC → Workload Identity Federation'));
+      return diagram;
     }
   };
 

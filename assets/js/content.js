@@ -150,7 +150,7 @@ window.PORTFOLIO_CONTENT = {
     { state: 'Holding', items: [
       { name: 'Microsoft Certified: Azure Fundamentals', meta: 'AZ-900 · Mar 2022' },
       { name: 'Cisco Certified Network Associate', meta: 'CCNA · Feb 2024 to Feb 2027' },
-      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'HCTAO-004 · Dec 2026 to Dec 2028' }
+      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'Dec 2026 to Dec 2028' }
     ]},
     // { state: 'Scheduled', items: [
     //   { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'Dec 2026', date: '2026-12-10' }   // date = exam day, 'YYYY-MM-DD'. Countdown (days) shows for Scheduled items only
@@ -165,78 +165,80 @@ window.PORTFOLIO_CONTENT = {
   labsNote: 'Hands-on infrastructure labs and implementation exercises, presented separately from professional experience.',
   projects: [
     {
-      category: 'MULTI-CLOUD INFRASTRUCTURE',
-      slug: 'multi-cloud',
-      blurb: 'A common Terraform foundation across Azure, AWS and Google Cloud, with separate state per cloud and plan/apply run through Azure Pipelines.',
-      title: 'General multi-cloud infrastructure provisioning',
-      summary: 'Built a common multi-cloud infrastructure foundation across Azure, AWS, and Google Cloud, starting with an Azure DevOps pipeline and provider-specific Terraform state. The wider lab work was also exercised through GitHub Actions and Jenkins deployment workflows, using federated identity for cloud access.',
-      points: [
-        'Separated cloud-specific Terraform stacks and state backends.',
-        'Connected Azure Resource Manager, AWS OIDC, and GCP Workload Identity Federation for pipeline authentication.',
-        'Ran plan and apply operations through Azure Pipelines, with related deployment workflow practice in GitHub Actions and Jenkins.'
-      ],
-      tags: ['Terraform', 'Azure', 'AWS', 'GCP', 'Remote State', 'GitHub Actions', 'Azure Pipelines', 'Jenkins'],
-      link: 'https://github.com/sainadhreddy07/multi-cloud-infra-deployment',
-      linkLabel: 'View multi-cloud pipeline repository',
-      visual: 'multi-cloud',
-      visualLabel: 'ONE PIPELINE · THREE CLOUD PROVIDERS'
-    },
-    {
-      category: 'MODULAR INFRASTRUCTURE AS CODE',
-      slug: 'modules',
-      blurb: 'The multi-cloud build refactored into reusable Terraform modules, with remote state and federated access on all three clouds.',
-      title: 'Multi-cloud infrastructure provisioning at modular level',
-      summary: 'Refined the multi-cloud build into reusable Terraform components and provider-specific stacks. The Azure configuration separates networking, security, compute, and load-balancer concerns into modules, while the three cloud deployments use remote state and federated access patterns.',
-      points: [
-        'Organized infrastructure into reusable modules instead of keeping the full build in one root configuration.',
-        'Applied consistent Terraform patterns for variables, outputs, provider configuration, and remote state.',
-        'Used independent GitHub Actions workflows to plan, apply, and destroy provider stacks, alongside related Azure Pipelines and Jenkins workflow practice.'
-      ],
-      tags: ['Terraform', 'Azure', 'AWS', 'GCP', 'Modules', 'Remote State', 'GitHub Actions', 'Azure Pipelines', 'Jenkins'],
-      link: 'https://github.com/sainadhreddy07/multi-cloud-terraform-lab-gha',
-      linkLabel: 'View modular Terraform repository',
-      visual: 'modules',
-      visualLabel: 'REUSABLE MODULES · PROVIDER-SPECIFIC STACKS'
-    },
-    {
-      category: 'SELF-HOSTED AUTOMATION ENVIRONMENT',
-      slug: 'runner',
-      blurb: 'A RHEL 10 host set up as a GitHub Actions self-hosted runner, with Terraform and the Azure, AWS and Google Cloud CLIs installed.',
-      title: 'RHEL 10 self-hosted runner for infrastructure deployment',
-      summary: 'Prepared a RHEL 10 host as a local automation environment, registered it successfully as a GitHub Actions self-hosted runner, and installed Terraform and the Azure, AWS, and Google Cloud command-line tools. The setup supports hands-on work with self-hosted execution and cloud deployment workflows.',
-      points: [
-        'Installed and verified Git, Terraform, Azure CLI, AWS CLI, and Google Cloud CLI.',
-        'Configured the GitHub Actions runner service and confirmed the runner became available to workflows.',
-        'Worked through the Azure Pipelines self-hosted agent setup as a parallel deployment approach.'
-      ],
-      tags: ['RHEL 10', 'Terraform', 'Azure', 'AWS', 'GCP', 'Remote State', 'GitHub Actions', 'Azure Pipelines', 'Jenkins'],
-      link: 'https://github.com/sainadhreddy07',
-      linkLabel: 'View related work on GitHub',
-      visual: 'runner',
-      visualLabel: 'RHEL 10 · LOCAL RUNNER · CLOUD TOOLING'
-    },
-    {
-      category: 'CROSS-LAB · ENTERPRISE-STYLE ARCHITECTURE PATTERN',
+      category: 'MULTI-REGION INFRASTRUCTURE · AWS',
       slug: 'multi-region',
-      blurb: 'Reusable GitHub Actions workflows plus an AWS multi-region Terraform build for Mumbai and Singapore, with variable-driven capacity.',
-      title: 'Reusable workflows with variable-driven multi-region capacity',
-      summary: 'This architecture pattern brings together two implemented parts of the lab journey: reusable GitHub Actions workflow entry points for Azure, AWS, and GCP, and an AWS multi-region Terraform build using a shared regional module for Mumbai and Singapore. The regional topology accepts variable-driven instance counts, NAT Gateway placement, and optional cross-region peering. These are related hands-on implementations, not a single production deployment.',
+      blurb: 'One Terraform regional module deployed to Mumbai and Singapore, with public and internal load balancers, private compute, VPC peering and keyless GitHub Actions deployment.',
+      title: 'Two-Region AWS platform with Terraform and GitHub OIDC',
+      summary: 'Built a two-Region AWS topology for Mumbai (ap-south-1) and Singapore (ap-southeast-1) from a single reusable Terraform regional module, instantiated twice through aliased providers. Each Region has its own VPC, public and private subnets across two Availability Zones, an internet-facing and an internal Application Load Balancer, and private EC2 nodes serving a small HTTP app with a /health endpoint. Deployment runs through GitHub Actions using IAM OIDC federation, so no long-lived AWS access key is stored.',
       points: [
-        'Used workflow_call and workflow_dispatch entry points in the multi-cloud Terraform workflows.',
-        'Reused one regional module across two AWS provider configurations and regions.',
-        'Controlled application capacity with instance_count_per_region and NAT placement with nat_per_az.',
-        'Added optional VPC peering and private routes, with optional Route 53 latency or failover records.',
-        'Used OIDC authentication and remote state for cloud deployment workflows; the RHEL 10 runner is documented as a separate execution-environment build.'
+        'Reused one regional module for both Regions through aliased AWS providers, and exposed capacity and cost as variables (instance_count_per_region, nat_per_az).',
+        'Connected the Regions with cross-Region VPC peering: requester and accepter, DNS resolution over the peering, and private routes in both directions, switched by enable_cross_region_peering.',
+        'Kept compute private and reached it through AWS Systems Manager Session Manager (instance profile with AmazonSSMManagedInstanceCore) instead of opening SSH.',
+        'Secured remote state in S3 with versioning, server-side encryption, a public access block, a TLS-only bucket policy and native state locking.',
+        'Added optional Route 53 latency or failover records, and documented availability exercises, an architecture write-up and a cost checklist, because NAT gateways and load balancers are billable.'
       ],
-      tags: ['RHEL 10', 'Terraform', 'Azure', 'AWS', 'GCP', 'Remote State', 'GitHub Actions', 'Azure Pipelines', 'Jenkins', 'Multi-region'],
+      tags: ['Terraform', 'AWS', 'Multi-region', 'VPC Peering', 'ALB', 'OIDC', 'S3 Remote State', 'GitHub Actions', 'Systems Manager'],
       link: 'https://github.com/sainadhreddy07/aws-multi-region-terraform-lab',
-      linkLabel: 'View AWS multi-region implementation',
-      relatedLinks: [
-        { url: 'https://github.com/sainadhreddy07/multi-cloud-terraform-lab-gha', label: 'Reusable multi-cloud workflows' },
-        { url: 'https://github.com/sainadhreddy07/multi-cloud-infra-deployment', label: 'Azure Pipelines multi-cloud base' }
-      ],
+      linkLabel: 'View AWS multi-region repository',
       visual: 'multi-region',
       visualLabel: 'MUMBAI ↔ SINGAPORE · VARIABLE-DRIVEN TOPOLOGY'
+    },
+    {
+      category: 'MULTI-REGION INFRASTRUCTURE · GOOGLE CLOUD',
+      slug: 'gcp-multi-region',
+      blurb: 'The same two-Region design on Google Cloud: separate VPCs, regional load balancers, Cloud NAT and keyless deployment through Workload Identity Federation.',
+      title: 'Two-Region GCP platform with Workload Identity Federation',
+      summary: 'Rebuilt the AWS lab design on Google Cloud for Mumbai (asia-south1) and Singapore (asia-southeast1) to compare the two platforms directly. GCP VPC networks are global, so the lab deliberately uses two separate custom-mode VPCs joined by VPC Network Peering, which keeps the same regional isolation model as AWS. Each Region has a managed instance group of two VMs, a regional external and a regional internal Application Load Balancer, and Cloud NAT. GitHub Actions authenticates through OIDC, Workload Identity Federation and service-account impersonation, so no service-account key is stored.',
+      points: [
+        'Worked through the main AWS and GCP networking difference, a global VPC against a regional one, and designed around it with two peered VPCs.',
+        'Provisioned the proxy-only subnet that regional Application Load Balancers require, shared by the external and internal load balancers in each Region.',
+        'Wrote firewall rules for load-balancer proxies, health checks, IAP-based SSH and private peer-to-peer traffic, and gave the VMs dedicated service accounts with no project roles at runtime.',
+        'Stored state in a GCS bucket with object versioning and native locking, and bootstrapped the federation and state bucket with a one-time setup script.',
+        'Documented resilience exercises (stopping an instance, isolating one Region), plus architecture, cost-control and troubleshooting notes.'
+      ],
+      tags: ['Terraform', 'GCP', 'Multi-region', 'Workload Identity Federation', 'Cloud NAT', 'VPC Peering', 'GCS Remote State', 'GitHub Actions'],
+      link: 'https://github.com/sainadhreddy07/gcp-multi-region-terraform-lab',
+      linkLabel: 'View GCP multi-region repository',
+      visual: 'gcp-regions',
+      visualLabel: 'MUMBAI ↔ SINGAPORE · KEYLESS GITHUB ACTIONS DEPLOYMENT'
+    },
+    {
+      category: 'MULTI-CLOUD · GITHUB ACTIONS & AZURE PIPELINES',
+      slug: 'modules',
+      blurb: 'Equivalent load-balanced web stacks on Azure, AWS and Google Cloud, deployed by independent GitHub Actions workflows and a unified Azure DevOps pipeline.',
+      title: 'Multi-cloud Terraform with GitHub Actions and Azure Pipelines',
+      summary: 'Built the same pattern, a load-balanced Linux web backend, on Azure, AWS and Google Cloud, and deployed it with independent GitHub Actions workflows (plan, apply, destroy) and a unified Azure DevOps pipeline. Each cloud keeps its own remote state and authenticates through federated identity instead of stored keys. The repository maps each concept across the clouds, for example VNet, VPC and VPC network, or NSG, security group and firewall rule, and documents where the platforms genuinely differ.',
+      points: [
+        'Gave each cloud a stack of the same shape (network, security, compute and load-balancer modules) so the three can be compared like for like.',
+        'Kept root configurations as wiring only, with environment values supplied as variables and no defaults hidden in the code.',
+        'Made deployment an explicit manual choice: a normal git push does not deploy, because the lab creates billable resources.',
+        'Used federated identity for every cloud: OIDC from GitHub Actions, and workload identity federation or OIDC service connections from Azure DevOps.',
+        'Reused existing remote state backends (Azure Storage with Entra ID authentication, S3 with native locking, GCS) under separate state paths, so earlier labs were not overwritten.'
+      ],
+      tags: ['Terraform', 'Azure', 'AWS', 'GCP', 'Modules', 'GitHub Actions', 'Azure Pipelines', 'OIDC', 'Remote State'],
+      link: 'https://github.com/sainadhreddy07/multi-cloud-terraform-lab-gha',
+      linkLabel: 'View multi-cloud repository',
+      visual: 'multi-cloud',
+      visualLabel: 'ONE PIPELINE SET · THREE CLOUD PROVIDERS'
+    },
+    {
+      category: 'MULTI-CLOUD · NESTED MODULES & TEMPLATED PIPELINES',
+      slug: 'nested-modules',
+      blurb: 'The multi-cloud build restructured into nested Terraform modules, with a cloud selector in GitHub Actions, Azure Pipelines stage templates and a self-hosted RHEL runner.',
+      title: 'Multi-cloud with nested modules, templated pipelines and a self-hosted runner',
+      summary: 'Extended the multi-cloud build into a deeper module hierarchy and rebuilt the pipelines around it. Every cloud stack has nested network, security, compute (Linux and Windows VM) and load-balancer modules, composed by a thin root configuration. GitHub Actions has per-cloud workflows plus a unified workflow with cloud and operation selectors that can also be called as a reusable workflow. Azure Pipelines uses one parent pipeline with a deploy toggle per cloud and one stage template per provider. A RHEL host was registered as a GitHub Actions self-hosted runner and an Azure DevOps agent for test jobs.',
+      points: [
+        'Organised each cloud stack into nested modules (network, security, compute/linux-vm and windows-vm, load-balancer) so one root file only wires components together.',
+        'Built a unified GitHub Actions workflow with cloud (all, Azure, AWS, GCP) and operation (plan, apply, destroy) inputs, available through workflow_dispatch and as a reusable workflow through workflow_call.',
+        'Added a concurrency group per cloud state, without cancelling a running job, so two runs cannot change the same Terraform state at the same time.',
+        'Structured Azure Pipelines as a parent pipeline with boolean deploy parameters and a stage template per provider, driven by the same plan, apply and destroy operation.',
+        'Ran test jobs on the self-hosted RHEL runner and Azure DevOps agent to confirm the host and the installed tooling (Terraform, Git, Azure CLI, AWS CLI, Google Cloud CLI).'
+      ],
+      tags: ['Terraform', 'Nested Modules', 'Azure', 'AWS', 'GCP', 'GitHub Actions', 'Azure Pipelines', 'Self-hosted runner', 'RHEL'],
+      link: 'https://github.com/sainadhreddy07/multi-cloud-terraform-gha-nm',
+      linkLabel: 'View nested-modules repository',
+      visual: 'modules',
+      visualLabel: 'NESTED MODULES · GITHUB ACTIONS + AZURE PIPELINES'
     }
   ],
 
@@ -252,7 +254,9 @@ window.PORTFOLIO_CONTENT = {
       title: 'Personal Goal Tracker',
       status: 'In development',
       // What it is · what it does · how it works
-      description: 'An offline-first goal and habit tracker, built under the LivSahaj product name. It lets you set goals and track habits and daily progress entirely on your own device, with no account needed for the free tier. It is a single-page web app (one HTML file) with a service worker and web manifest so it can load without a connection, hosted on GitHub Pages.'
+      description: 'An offline-first goal and habit tracker, built under the LivSahaj product name. It lets you set goals and track habits and daily progress entirely on your own device, with no account needed for the free tier. It is a single-page web app (one HTML file) with a service worker and web manifest so it can load without a connection, hosted on GitHub Pages.',
+      link: 'https://sainadhreddy07.github.io/Goal-Tracker/app.html',
+      linkLabel: 'Open the live demo'
     }
   ]
 };
