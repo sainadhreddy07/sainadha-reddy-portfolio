@@ -459,3 +459,6 @@ button.tag-more:hover{background:var(--accent-soft)}
 
 /* ===== R32 deck depth: fade only. The old scale(.94) shrank the scrollable width, so the LAST slide could not scroll fully into place. ===== */
 @keyframes deck-depth{0%{opacity:.35;filter:saturate(.6)}35%,65%{opacity:1;filter:none}100%{opacity:.35;filter:saturate(.6)}}
+
+/* ===== R33 header search pill: ~12% shorter (was 42px, now 2.3rem = 36.8px). Desktop/tablet only; the phone icon button keeps its full tap size. ===== */
+@media (min-width:48rem){.search-pill{min-height:2.3rem}}
