@@ -21,7 +21,7 @@ window.PORTFOLIO_CONTENT = {
 
   /* ── Contact + links ─────────────────────────────────────────────── */
   site: {
-    resumeUrl: 'https://drive.google.com/file/d/1w1_yQLLUUKHrSy_W7eaLUkH7_18HNkog/view?usp=sharing',   // Drive share link, "Anyone with the link — Viewer"
+    resumeUrl: 'https://drive.google.com/file/d/1vjaMHOujod6gszIYI1HPJfgF-b3lGUcW/view?usp=sharing',   // Drive share link, "Anyone with the link — Viewer"
     phone: '+91 79959 55820',        // shown as typed; the tel: link uses digits only
     email: 'chrsnreddy.1807@gmail.com', // opens the visitor's mail app (mailto:)
     githubUrl: 'https://github.com/sainadhreddy07',
