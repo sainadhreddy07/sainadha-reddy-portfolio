@@ -226,14 +226,14 @@
 .resume-card.res-v5{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:var(--space-4);row-gap:.5rem}
 .res-v5 .contact-text{display:contents}
 .res-v5 .contact-label{grid-column:2;grid-row:1;font:800 clamp(1.15rem,2.2vw,1.6rem) var(--font-sans,inherit);letter-spacing:0;text-transform:none;color:var(--text)}
-.res-v5 .res-actions{grid-column:3;grid-row:1;display:grid;grid-template-columns:repeat(4,4.5rem);gap:0;border:1px solid var(--line-strong,var(--line));border-radius:.8rem;overflow:hidden}
+.res-v5 .res-actions{grid-column:3;grid-row:1;display:grid;grid-template-columns:repeat(3,4.5rem);gap:0;border:1px solid var(--line-strong,var(--line));border-radius:.8rem;overflow:hidden}
 .res-v5 .res-note{grid-column:1/-1;grid-row:2}
 .res-btn.is-tile{flex-direction:column;gap:.3rem;min-height:4.75rem;padding:.5rem .25rem;border:0;border-left:1px solid var(--line);border-radius:0;font-size:var(--fs-xs);font-weight:600;color:var(--text-2)}
 .res-btn.is-tile:first-child{border-left:0}
 .res-btn.is-tile svg{color:var(--accent)}
 .res-btn.is-tile:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .res-btn.is-tile:focus-visible{outline-offset:-3px}
-@media (max-width:67.99rem){.resume-card.res-v5{grid-template-columns:auto minmax(0,1fr)}.res-v5 .res-actions{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr))}.res-v5 .res-note{grid-row:3}}
+@media (max-width:67.99rem){.resume-card.res-v5{grid-template-columns:auto minmax(0,1fr)}.res-v5 .res-actions{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr))}.res-v5 .res-note{grid-row:3}}
 @media (max-width:30rem){.resume-card.res-v5{grid-template-columns:minmax(0,1fr)}.res-v5 .contact-label{grid-column:1}.res-v5 .res-actions{grid-column:1;grid-row:2}.res-v5 .res-note{grid-row:3}.res-btn.is-tile{padding:.5rem 0;min-width:0}}
 
 /* countdown follows the scroll-to-top button's theme behaviour: inverted against the page (light chip on dark theme, dark chip on light theme) */
@@ -348,7 +348,7 @@
 /* contact: ONE card with the three channel rows (left) + Résumé card (right), equal height */
 .contact-layout{align-items:stretch}
 .contact-layout > .contact-btn{grid-column:1/-1}
-@media (min-width:40rem) and (pointer:fine),(min-width:64.0625rem){.contact-layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+@media (min-width:40rem) and (pointer:fine),(min-width:64.0625rem){.contact-layout{grid-template-columns:minmax(0,2.28fr) minmax(0,1fr)}}
 .contact-info{display:flex;flex-direction:column;padding:0;min-width:0}
 .contact-row{flex:1 1 auto;min-height:4.5rem;padding:var(--space-3) var(--space-5);border:0;border-radius:0;background:none;box-shadow:none;position:relative;text-align:left}
 .contact-row + .contact-row{border-top:1px solid var(--line)}
@@ -361,7 +361,7 @@ a.contact-row:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .contact-layout .resume-card.res-v5{display:grid;grid-template-columns:1fr auto auto 1fr;align-content:center;align-items:center;justify-items:stretch;column-gap:var(--space-4);row-gap:var(--space-4);padding:var(--space-5)}
 .contact-layout .resume-card.res-v5 .contact-icon{grid-column:2;grid-row:1}
 .contact-layout .resume-card.res-v5 .contact-label{grid-column:3;grid-row:1}
-.contact-layout .resume-card.res-v5 .res-actions{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.contact-layout .resume-card.res-v5 .res-actions{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
 .contact-layout .resume-card.res-v5 .res-note{grid-column:1/-1;grid-row:3;margin:0;text-align:center}
 .contact-layout .resume-card.res-v5 .res-note:empty{display:none}
 
@@ -462,3 +462,25 @@ button.tag-more:hover{background:var(--accent-soft)}
 
 /* ===== R33 header search pill: ~12% shorter (was 42px, now 2.3rem = 36.8px). Desktop/tablet only; the phone icon button keeps its full tap size. ===== */
 @media (min-width:48rem){.search-pill{min-height:2.3rem}}
+
+
+/* ===== R34 contact: Location button gets the same icon glow as Gmail and Mobile (it is a <button>, so a.contact-cell never matched); keyboard focus gets it too. ===== */
+button.contact-cell:hover .contact-icon,
+a.contact-cell:focus-visible .contact-icon,
+button.contact-cell:focus-visible .contact-icon{background:var(--accent);color:var(--accent-ink)}
+button.contact-cell:hover .contact-go,
+a.contact-cell:focus-visible .contact-go,
+button.contact-cell:focus-visible .contact-go{transform:translate(2px,-2px)}
+/* R34 résumé card: Print removed, 3 tiles; right column 2.28fr:1fr (was 1.55fr:1fr) so the card is one tile (~100px at 1280px) narrower */
+
+/* ===== R35 résumé share dialog ===== */
+.frm.rs-dlg{width:min(28rem,calc(100vw - 1rem));height:fit-content}
+.rs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.rs-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-height:5rem;padding:.6rem .25rem;border:1px solid var(--line-strong,var(--line));border-radius:.75rem;background:none;color:var(--text-2);font:600 var(--fs-xs)/1.2 var(--font-sans,inherit);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .2s ease,background .2s ease,color .2s ease}
+.rs-tile svg{width:1.4rem;height:1.4rem;color:var(--accent)}
+.rs-tile:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);transform:translateY(-2px)}
+.rs-tile:active{transform:translateY(0) scale(.97)}
+.rs-tile:focus-visible,.rs-field:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rs-field{width:100%;min-height:2.75rem;padding:0 .75rem;border:1px solid var(--line);border-radius:.6rem;background:none;color:var(--text-2);font:inherit;font-size:var(--fs-sm);text-overflow:ellipsis}
+.rs-msg{min-height:1.25em;margin:0;color:var(--accent);font-size:var(--fs-sm)}
+@media (prefers-reduced-motion:reduce){.rs-tile{transition:none}.rs-tile:hover,.rs-tile:active{transform:none}}

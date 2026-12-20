@@ -1,4 +1,4 @@
-/* Footer: profile icons (LinkedIn, GitHub) on the left; "Share via" LinkedIn / WhatsApp / X / Copy link on the right. */
+/* Footer: profile icons (LinkedIn, GitHub) on the left; "Share my portfolio via" LinkedIn / WhatsApp / X / Copy link on the right. */
 (() => { try {
   'use strict';
   const site = (window.PORTFOLIO_CONTENT || {}).site || {};
@@ -13,7 +13,7 @@
   const li = document.getElementById('footer-linkedin');
   if (li) { if (ok(site.linkedinUrl)) li.href = site.linkedinUrl.trim(); else li.remove(); }
   if (ok(site.githubUrl)) { const a = el('a', 'footer-btn', undefined, { href: site.githubUrl.trim(), target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'GitHub profile (opens in a new tab)', title: 'GitHub' }); a.innerHTML = bsvg('github'); nav.append(a); }
-  // Share (right): "Share via" + LinkedIn, WhatsApp, X, Copy link
+  // Share (right): "Share my portfolio via" + LinkedIn, WhatsApp, X, Copy link
   const share = document.getElementById('footer-share'); if (!share) return;
   const pageUrl = () => location.href.split('#')[0];
   const enc = encodeURIComponent, title = 'Portfolio of Chinta Rama Sainadha Reddy';
@@ -22,7 +22,7 @@
     ['whatsapp', 'Share on WhatsApp', () => `https://wa.me/?text=${enc(title + ' ' + pageUrl())}`],
     ['x', 'Share on X', () => `https://twitter.com/intent/tweet?url=${enc(pageUrl())}&text=${enc(title)}`]
   ];
-  share.append(el('span', 'footer-share-label', 'Share via', { id: 'footer-share-label' }));
+  share.append(el('span', 'footer-share-label', 'Share my portfolio via', { id: 'footer-share-label' }));
   const row = el('span', 'footer-share-row', undefined, { role: 'group', 'aria-labelledby': 'footer-share-label' }); share.append(row);
   targets.forEach(([k, label, href]) => { const a = el('a', 'footer-btn', undefined, { href: href(), target: '_blank', rel: 'noopener noreferrer', 'aria-label': label + ' (opens in a new tab)', title: label }); a.innerHTML = bsvg(k); a.addEventListener('click', () => { a.href = href(); }); row.append(a); });
   const note = el('span', 'footer-note', '', { role: 'status', 'aria-live': 'polite' }); let t = 0;

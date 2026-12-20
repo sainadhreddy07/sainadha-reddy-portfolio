@@ -21,7 +21,7 @@
       if (href.startsWith('tel:')) return send('click-phone', 'Clicked the phone number');
       if (t.matches('.res-btn,.res-main')) {
         const label = (t.getAttribute('aria-label') || t.textContent || '').trim().toLowerCase();
-        const key = /download/.test(label) ? 'download' : /print/.test(label) ? 'print' : /share/.test(label) ? 'share' : /view|r[eé]sum[eé]/.test(label) ? 'view' : label.replace(/\W+/g, '-');
+        const key = /download/.test(label) ? 'download' : /share/.test(label) ? 'share' : /view|r[eé]sum[eé]/.test(label) ? 'view' : label.replace(/\W+/g, '-');
         return send('resume-' + key, 'Résumé: ' + key);
       }
       if (t.matches('.cf-open,.contact-btn')) return send('open-visitors-form', 'Opened the Visitors Form');
@@ -29,6 +29,7 @@
       if (t.matches('.lab-open')) { const h = t.closest('[data-slug]'); return send('lab-open-' + ((h && h.dataset.slug) || 'x'), 'Opened lab details: ' + ((h && h.dataset.slug) || '')); }
       if (t.matches('.share-lab,.copy-link')) return send('share-lab-link', 'Shared a lab link');
       if (t.id === 'footer-share' || t.closest('#footer-share')) return send('share-site', 'Shared the site: ' + (t.getAttribute('aria-label') || '').replace(/ \(opens.*/, ''));
+      if (t.closest('.rs-dlg') && t.dataset.p) return send('resume-share-' + t.dataset.p, 'Résumé shared via ' + t.dataset.p);
       if (/^https?:/i.test(href) && t.hostname && t.hostname !== location.hostname) {
         const host = t.hostname.replace(/^www\./, '');
         return send('out-' + host, 'Outbound: ' + clean(href));
