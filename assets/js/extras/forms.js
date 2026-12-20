@@ -5,6 +5,7 @@
   'use strict';
   const site = (window.PORTFOLIO_CONTENT || {}).site || {};
   const okForm = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && ((x.hostname === 'docs.google.com' && x.pathname.startsWith('/forms/')) || x.hostname === 'forms.gle'); } catch (_) { return false; } };
+  { const m = /[?&]popup=(lift|invert|off)\b/.exec(location.search); if (m) document.documentElement.setAttribute('data-popup', m[1]); }   // preview switch for the pop-up look (see R36 in extras.css)
   const layout = document.getElementById('contact-layout'); if (!layout) return;
   const el = (t, c, x, a) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (a) for (const q in a) n.setAttribute(q, a[q]); return n; };
   const svg = (d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', '22'); s.setAttribute('height', '22'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s; };

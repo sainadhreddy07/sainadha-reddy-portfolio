@@ -484,3 +484,37 @@ button.contact-cell:focus-visible .contact-go{transform:translate(2px,-2px)}
 .rs-field{width:100%;min-height:2.75rem;padding:0 .75rem;border:1px solid var(--line);border-radius:.6rem;background:none;color:var(--text-2);font:inherit;font-size:var(--fs-sm);text-overflow:ellipsis}
 .rs-msg{min-height:1.25em;margin:0;color:var(--accent);font-size:var(--fs-sm)}
 @media (prefers-reduced-motion:reduce){.rs-tile{transition:none}.rs-tile:hover,.rs-tile:active{transform:none}}
+
+/* ===== R36 pop-up separation (search, Labs, map, résumé view/share, visitors form) =====
+   Problem: in dark theme the backdrop dims a page that is already near-black, so the panel blends in.
+   Default: dark page -> soft light "paper to dusk" gradient pop-up with translucent inner surfaces (like the scroll-to-top chip), plus blur + dim on every backdrop.
+   Light page keeps its current look. Preview/compare: ?popup=lift | invert | off  (the losers can be deleted later). */
+html:not([data-popup="off"]) .frm::backdrop{background:rgba(3,6,14,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html:not([data-popup="off"]) .pal::backdrop{background:rgba(3,6,14,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* light tokens inside pop-ups on a dark page (values copied from [data-theme="light"] in styles.css) */
+html[data-theme="dark"]:not([data-popup="lift"]):not([data-popup="off"]) :is(.frm,.pal){
+  color-scheme:light;
+  --bg:#f4f6fb;
+  --text:#172238;--text-2:#34435c;
+  --line:rgba(20,38,67,.18);--line-strong:rgba(20,38,67,.3);
+  --accent:#04504b;--accent-ink:#ffffff;--accent-soft:rgba(6,106,100,.1);--accent-line:rgba(4,80,75,.45);
+  --visual-bg:rgba(255,255,255,.28);--grad:linear-gradient(100deg,#066a64 0%,#2f72ad 50%,#6a4fb8 100%);
+  --shadow:0 28px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);
+  /* text/accent are one step darker than the light theme so they hold 4.5:1 even at the darker bottom of the gradient (#aab8cf);
+  soft "paper to dusk" panel; inner surfaces are translucent so the gradient shows through them (no pasted-on white boxes) */
+  background:linear-gradient(170deg,#e6ebf4 0%,#cbd5e6 50%,#aab8cf 100%);
+  --card:rgba(255,255,255,.55);--card-hover:rgba(255,255,255,.7);--bg-alt:rgba(255,255,255,.3);--text-3:#364560}
+/* ?popup=invert only: dark pop-up on a light page too (dark values copied from :root in styles.css) */
+html[data-theme="light"][data-popup="invert"] :is(.frm,.pal){
+  color-scheme:dark;
+  --bg:#0b1020;--bg-alt:#0e1628;--card:#111b2f;--card-hover:#15223a;
+  --text:#edf2fc;--text-2:#b6c3d8;--text-3:#8f9fba;
+  --line:rgba(164,184,218,.16);--line-strong:rgba(164,184,218,.28);
+  --accent:#6de0cf;--accent-ink:#07111e;--accent-soft:rgba(109,224,207,.12);--accent-line:rgba(109,224,207,.42);
+  --visual-bg:#0d1729;--grad:linear-gradient(100deg,#67e1d0 0%,#84c7ec 48%,#a9a0ff 100%);
+  --shadow:0 24px 60px rgba(0,0,0,.4)}
+/* ?popup=lift only: keep dark, but raise the panel one step above the page and outline it */
+html[data-theme="dark"][data-popup="lift"] :is(.frm,.pal){
+  --bg:#18253f;--card:#18253f;--line-strong:rgba(164,184,218,.4);
+  --shadow:0 28px 80px rgba(0,0,0,.7),0 0 0 1px rgba(164,184,218,.34),0 0 0 6px rgba(109,224,207,.07)}
+@media (prefers-reduced-transparency:reduce){.frm::backdrop,.pal::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(3,6,14,.8)!important}}
