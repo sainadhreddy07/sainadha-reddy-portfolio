@@ -7,7 +7,7 @@
     const clean = (v) => (typeof v === 'string' ? v.trim() : '');
     const embed = clean(site.locationEmbedUrl), link = clean(site.locationUrl);
     if (!/^https:\/\/www\.google\.com\/maps\/embed\?/.test(embed)) return;
-    const el = (t, c, x, a) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (a) for (const q in a) n.setAttribute(q, a[q]); return n; };
+    const { el } = window.PF;
     const place = clean(site.location) || 'Location';
 
     const dlg = el('dialog', 'frm map-dlg', undefined, { 'aria-labelledby': 'map-title' });
@@ -21,13 +21,9 @@
     dlg.append(head, body, hint, foot); document.body.append(dlg);
 
     let timer = 0, opener = null;
-    const close = () => dlg.close();
-    x.addEventListener('click', close);
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', () => {
-      clearTimeout(timer); body.replaceChildren(); hint.textContent = '';
-      document.documentElement.classList.remove('res-open');
-      if (opener && opener.focus) opener.focus();
+    window.PF.wireDialog(dlg, {
+      closeBtn: x, getOpener: () => opener, lockClass: 'res-open',
+      onClose: () => { clearTimeout(timer); body.replaceChildren(); hint.textContent = ''; }
     });
 
     const open = (btn) => {

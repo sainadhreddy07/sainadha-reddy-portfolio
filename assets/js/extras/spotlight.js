@@ -6,7 +6,7 @@
   const labs = document.getElementById('labs');
   if (!grid) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const el = (tag, cls, text, attrs) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const { el } = window.PF;
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
   /* What can be searched: [selector, group label] */

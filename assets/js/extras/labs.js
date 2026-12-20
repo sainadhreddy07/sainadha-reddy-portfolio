@@ -11,7 +11,7 @@
   const cards = Array.from(document.querySelectorAll('#project-list .project'));
   if (!L || !cards.length) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const el = (tag, cls, text, attrs) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const { el } = window.PF;
   const slugs = cards.map((c) => c.dataset.slug);
   const shareUrl = (slug) => `${location.origin}${location.pathname}#lab-${slug}`;
   const indexOfHash = (hash) => { const m = /^#lab-([a-z0-9-]{1,40})$/.exec(hash); if (!m) return -1; const i = slugs.indexOf(m[1]); const n = /^[1-9]\d{0,2}$/.test(m[1]) ? Number(m[1]) - 1 : -1; return i > -1 ? i : (n >= 0 && n < cards.length ? n : -1); };   // #lab-<slug>; a plain number #lab-3 also works
@@ -76,14 +76,12 @@
     dlg.showModal(); scroll.scrollTop = 0; x.focus();
     try { history.replaceState(null, '', `#lab-${slugs[i]}`); } catch (e) { /* ignore */ }
   };
-  const close = () => { if (dlg.open) dlg.close(); };
-
-  x.addEventListener('click', close);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => {
-    current = -1;
-    if (indexOfHash(location.hash) > -1) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ } }
-    if (opener && opener.isConnected && opener.focus) opener.focus({ preventScroll: true });
+  const close = window.PF.wireDialog(dlg, {
+    closeBtn: x, getOpener: () => opener, preventScroll: true,
+    onClose: () => {
+      current = -1;
+      if (indexOfHash(location.hash) > -1) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ } }
+    }
   });
 
   document.addEventListener('click', (e) => {

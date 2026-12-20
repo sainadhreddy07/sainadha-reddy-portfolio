@@ -1,11 +1,11 @@
-/* Résumé card in Contact: View | Download | Share. Share opens a small dialog with LinkedIn, Gmail, X, Reddit, WhatsApp and Copy link (plain share links, no scripts from other sites). */
+/* Résumé card in Contact: View | Download | Share. Share opens a small dialog with LinkedIn, Gmail, Reddit, WhatsApp and Copy link (plain share links, no scripts from other sites). */
 (() => { try {
   'use strict';
   const site = (window.PORTFOLIO_CONTENT || {}).site || {};
   const url = typeof site.resumeUrl === 'string' ? site.resumeUrl.trim() : '';
   const file = typeof site.resumeFile === 'string' && /^(?!\/\/)[\w./-]+\.pdf$/i.test(site.resumeFile.trim()) ? site.resumeFile.trim() : '';   // same-site PDF, e.g. assets/resume.pdf
   const okUrl = /^https:\/\//i.test(url);
-  const el = (t, c, x, a) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (a) for (const k in a) n.setAttribute(k, a[k]); return n; };
+  const { el } = window.PF;
   const driveId = (u) => { const m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{10,})/i.exec(u); return m ? m[1] : ''; };
   const absFile = file ? new URL(file, location.href).href : '';
   const viewHref = okUrl ? url : absFile;
@@ -13,10 +13,8 @@
   const box = document.getElementById('resume-actions'); const note = box && box.parentElement.querySelector('.res-note');
   if (!box || !note || !viewHref) return;
   let t = 0; const say = (m) => { note.textContent = m; clearTimeout(t); t = setTimeout(() => { note.textContent = ''; }, 4000); };
-  // ---- four visual options. Choose with site.resumeStyle (1-4) in content.js; ?resume=1..4 in the URL previews one.
-  const q = /[?&]resume=([1-5])\b/.exec(location.search);
-  const style = q ? +q[1] : ([1, 2, 3, 4, 5].includes(+site.resumeStyle) ? +site.resumeStyle : 5);
-  const card = box.closest('.resume-card'); if (card) card.classList.add('res-v' + style);
+  // One layout: title on the left, three square icon tiles (View, Download, Share) on the right. (Earlier experiments with other layouts were removed.)
+  const card = box.closest('.resume-card'); if (card) card.classList.add('res-v5');
   const IC = {
     view: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     download: '<path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/>',
@@ -29,23 +27,7 @@
     if (iconOnly) { b.setAttribute('aria-label', label); b.title = label; }
     parent.append(b); return b;
   };
-  let bView, bDl, bSh;
-  if (style === 1) {            // 1: filled primary + quiet outlined buttons with icons
-    bView = mk('View', 'view', { cls: 'is-primary' }); bDl = mk('Download', 'download'); bSh = mk('Share', 'share');
-  } else if (style === 2) {     // 2: top row reads like the other contact cards, chips underneath
-    bView = el('button', 'res-main', undefined, { type: 'button' }); bView.innerHTML = '<span>View résumé</span><span aria-hidden="true">↗</span>'; box.append(bView);
-    const chips = el('div', 'res-chips'); box.append(chips);
-    bDl = mk('Download', 'download', { cls: 'is-chip', parent: chips }); bSh = mk('Share', 'share', { cls: 'is-chip', parent: chips });
-  } else if (style === 3) {     // 3: View as text button, the rest icon-only
-    bView = mk('View', 'view', { cls: 'is-primary' });
-    bDl = mk('Download', 'download', { iconOnly: true, cls: 'is-icon' }); bSh = mk('Share', 'share', { iconOnly: true, cls: 'is-icon' });
-  } else if (style === 5) {     // 5 (default): title left, four square icon tiles with a label under each, on the right
-    bView = mk('View', 'view', { cls: 'is-tile' }); bDl = mk('Download', 'download', { cls: 'is-tile' }); bSh = mk('Share', 'share', { cls: 'is-tile' });
-  } else {                      // 4: View left, icon toolbar pinned right
-    bView = mk('View', 'view', { cls: 'is-primary' });
-    const bar = el('div', 'res-bar', undefined, { role: 'group', 'aria-label': 'More résumé actions' }); box.append(bar);
-    bDl = mk('Download', 'download', { iconOnly: true, cls: 'is-bar', parent: bar }); bSh = mk('Share', 'share', { iconOnly: true, cls: 'is-bar', parent: bar });
-  }
+  const bView = mk('View', 'view', { cls: 'is-tile' }), bDl = mk('Download', 'download', { cls: 'is-tile' }), bSh = mk('Share', 'share', { cls: 'is-tile' });
   bView.addEventListener('click', () => { window.open(viewHref, '_blank', 'noopener,noreferrer'); });
   bDl.addEventListener('click', () => {
     const a = el('a', '', '', { href: downloadHref, rel: 'noopener noreferrer' });
@@ -93,9 +75,7 @@
       try { await navigator.clipboard.writeText(viewHref); tell('Résumé link copied'); }
       catch (_) { field.focus(); field.select(); tell('Press Ctrl+C (or ⌘C) to copy'); }
     });
-    x.addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => { msg.textContent = ''; if (opener && opener.isConnected) opener.focus({ preventScroll: true }); });
+    window.PF.wireDialog(dlg, { closeBtn: x, getOpener: () => opener, preventScroll: true, onClose: () => { msg.textContent = ''; } });
     dlg.querySelector('.res-x').dataset.first = '1';
   };
   bSh.setAttribute('aria-haspopup', 'dialog');

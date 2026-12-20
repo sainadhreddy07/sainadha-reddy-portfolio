@@ -2,8 +2,7 @@
 (() => { try {
   'use strict';
   if (typeof HTMLDialogElement === 'undefined') return;             // very old browsers: feature simply absent
-  const $ = (s, r = document) => r.querySelector(s);
-  const el = (tag, cls, text, attrs) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const { $, el } = window.PF;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const C = window.PORTFOLIO_CONTENT || {}; const site = C.site || {};
   const PREFIX = /^\s*(skills?|tags?)\s*:\s?/i;

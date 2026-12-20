@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Recompute the CSP hash of the inline boot script in index.html and update the <meta http-equiv="Content-Security-Policy"> tag.
-Run after editing that inline script:  python3 tools/csp-hash.py"""
+Run after editing that inline script:  python tools/csp-hash.py"""
 import re, hashlib, base64, pathlib
 p = pathlib.Path(__file__).resolve().parent.parent / 'index.html'; s = p.read_text(encoding='utf-8')
 inner = re.search(r'<script>(\n.*?)</script>', s, re.S).group(1)

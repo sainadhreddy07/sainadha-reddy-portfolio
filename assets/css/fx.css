@@ -1,0 +1,203 @@
+/* ==========================================================================
+   fx.css : the motion layer (opt-in, removable).
+   Everything here lives in the 'fx' cascade layer, after 'patches', so it can refine the existing styles without !important and without
+   editing styles.css / extras.css. Delete this <link> and the assets/js/fx/*.js <script> tags and the site is exactly the v2 site.
+   Rules of the layer:
+   - Motion only runs under prefers-reduced-motion: no-preference. Reduced-motion visitors get the static page.
+   - ?fx=off in the address bar switches every effect off (A/B comparison and debugging): fx-core.js adds html.fx-off.
+   - Animations use transform, opacity, clip-path and the individual 'translate' property only (no layout-affecting properties).
+   - Without JavaScript nothing is hidden: states that hide content are only applied by classes the scripts add.
+   ========================================================================== */
+@layer tokens, base, components, patches, fx;
+@layer fx {
+/* ── 0  Split hero (fx-hero.js): an opposite-theme copy of the hero, clipped to one big circle in the top-right corner ── */
+.fx-flip { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: var(--bg); color: var(--text);
+  clip-path: circle(var(--fx-r, 62%) at 100% 0);          /* decides where the copy can be hovered / clicked */
+  /* the same circle as a mask decides how it is PAINTED: the mask is applied once to the finished copy, so nothing is blended twice along the curve
+     (clip-path alone blended the copy's background and its button separately and left a thin darker line through the button) */
+  -webkit-mask-image: radial-gradient(circle var(--fx-r, 62%) at 100% 0, #000 calc(100% - .5px), transparent 100%);
+          mask-image: radial-gradient(circle var(--fx-r, 62%) at 100% 0, #000 calc(100% - .5px), transparent 100%); }
+.fx-off .fx-flip { display: none; }
+/* dark tokens for the copy when the page itself is light (the page defines them on :root only) */
+.fx-flip[data-theme="dark"] { color-scheme: dark; --bg: #09090b; --bg-alt: #0f0f12; --card: #141417; --card-hover: #1b1b1f; --text: #f4f4f5; --text-2: #b9b9c1; --text-3: #8e8e98;
+  --line: rgba(255, 255, 255, .12); --line-strong: rgba(255, 255, 255, .22); --accent: #6de0cf; --accent-ink: #07100f; --accent-soft: rgba(109, 224, 207, .12); --accent-line: rgba(109, 224, 207, .42);
+  --header-bg: rgba(9, 9, 11, .86); --shadow: 0 24px 60px rgba(0, 0, 0, .5); --visual-bg: #0d0d10; --grad: linear-gradient(100deg, #67e1d0 0%, #84c7ec 48%, #a9a0ff 100%); }
+/* the hero code window is always the opposite of ITS half: light window on a dark half, dark window on a light half */
+.fx-flip[data-theme="dark"] .code-window { --code-bg: #f6f8fd; --code-text: #1c2940; --code-dim: #53627d; --code-ln: #7d8ca6; --code-k: #6a3fcb; --code-s: #0a7055; --code-a: #1a5db0; --code-y: #865000; --code-o: #a8470f; --code-m: #53627d; --code-line: rgba(20, 32, 56, .13); border-color: rgba(20, 32, 56, .2); }
+/* the primary button keeps the PAGE theme's colour in both halves (so it never changes colour across the curve); only the quiet button follows its half */
+.fx-flip[data-theme="light"] .btn-primary { --accent: #6de0cf; --accent-ink: #07100f; }   /* page is dark */
+.fx-flip[data-theme="dark"]  .btn-primary { --accent: #066a64; --accent-ink: #ffffff; }   /* page is light */
+@media print { .fx-flip { display: none !important; } }
+
+
+:root { --fx-ease: cubic-bezier(.16, 1, .3, 1); --fx-ease-io: cubic-bezier(.65, 0, .35, 1); }
+
+/* ── 1  Hero load sequence (CSS only: no flash, nothing waits for JavaScript) ───────────────────────────── */
+@keyframes fx-rise   { from { opacity: 0; transform: translate3d(0, 1.25rem, 0); } to { opacity: 1; transform: none; } }
+@keyframes fx-window { from { opacity: 0; transform: translate3d(0, 1.75rem, 0) scale(.965); } to { opacity: 1; transform: none; } }
+@keyframes fx-type   { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fx-blink  { 50% { background-color: transparent; } }   /* paint only: an opacity blink inside the clipped split-hero copy left unpainted tiles */
+@keyframes fx-sheen  { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes fx-marquee { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes fx-fade   { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.fx-off) .hero .eyebrow     { animation: fx-rise .8s var(--fx-ease) .05s both; }
+  .js:not(.fx-off) .hero h1           { animation: fx-rise .9s var(--fx-ease) .14s both; }
+  .js:not(.fx-off) .hero .hero-intro  { animation: fx-rise .9s var(--fx-ease) .28s both; }
+  .js:not(.fx-off) .hero .hero-actions { animation: fx-rise .9s var(--fx-ease) .4s both; }
+  .js:not(.fx-off) .hero .hero-metrics { animation: fx-rise .9s var(--fx-ease) .52s both; }
+  .js:not(.fx-off) .hero .hero-visual { animation: fx-window 1.1s var(--fx-ease) .25s both; }
+  /* "typing" the Terraform file, one line after another (clip reveal: no layout shift, text stays selectable) */
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(1) { animation: fx-type .55s steps(24, end) calc(1s + 0 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(2) { animation: fx-type .55s steps(24, end) calc(1s + 1 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(3) { animation: fx-type .55s steps(24, end) calc(1s + 2 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(4) { animation: fx-type .55s steps(24, end) calc(1s + 3 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(5) { animation: fx-type .55s steps(24, end) calc(1s + 4 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(6) { animation: fx-type .55s steps(24, end) calc(1s + 5 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(7) { animation: fx-type .55s steps(24, end) calc(1s + 6 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(8) { animation: fx-type .55s steps(24, end) calc(1s + 7 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(9) { animation: fx-type .55s steps(24, end) calc(1s + 8 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(10) { animation: fx-type .55s steps(24, end) calc(1s + 9 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(11) { animation: fx-type .55s steps(24, end) calc(1s + 10 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(12) { animation: fx-type .55s steps(24, end) calc(1s + 11 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(13) { animation: fx-type .55s steps(24, end) calc(1s + 12 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:nth-child(14) { animation: fx-type .55s steps(24, end) calc(1s + 13 * .085s) both; }
+  .js:not(.fx-off) .hero .code-body .ln:last-child::after { content: ""; display: inline-block; width: .55ch; height: 1.05em; margin-left: .2rem; vertical-align: -.15em; background: var(--accent); animation: fx-blink 1.05s steps(1) 2.4s infinite; }
+  /* slow colour sweep across the gradient words (paused by fx-scroll.js whenever the hero is off screen) */
+  .js:not(.fx-off) .hero .gradient-text { background-size: 220% 100%; animation: fx-sheen 7s ease-in-out infinite alternate; }
+  .js:not(.fx-off) .hero.fx-paused .gradient-text { animation-play-state: paused; }
+}
+
+/* ── 2  Hero scroll scrub: copy drifts down, the code window lifts away (never faded) (fx-scroll.js writes translate/opacity on the two elements) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .hero.fx-scrub .hero-copy, .hero.fx-scrub .hero-visual .code-window { will-change: translate; }
+}
+
+/* ── 3  Ambient aurora behind the hero (static under reduced motion; moves with scroll and pointer otherwise) ── */
+.fx-aurora { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: paint; }
+.hero > .container { position: relative; z-index: 1; }
+.fx-aurora i { position: absolute; width: 46rem; height: 46rem; border-radius: 50%; opacity: .5; translate: var(--ax, 0px) var(--ay, 0px); will-change: translate; }
+.fx-aurora i:nth-child(1) { left: -14rem; top: -18rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent); }
+.fx-aurora i:nth-child(2) { right: -16rem; top: -8rem;  background: radial-gradient(closest-side, rgba(132, 199, 236, .07), transparent); }
+.fx-aurora i:nth-child(3) { left: 28%; bottom: -26rem;  background: radial-gradient(closest-side, rgba(169, 160, 255, .06), transparent); }
+[data-theme="light"] .fx-aurora i:nth-child(2) { background: radial-gradient(closest-side, rgba(132, 199, 236, .16), transparent); }
+[data-theme="light"] .fx-aurora i:nth-child(3) { background: radial-gradient(closest-side, rgba(169, 160, 255, .14), transparent); }   /* light theme keeps the original strength */
+[data-theme="light"] .fx-aurora i { opacity: .38; }
+
+/* ── 4  Headings: words rise out of a mask when the heading scrolls in (words are split by fx-text.js) ─── */
+.fx-words .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .02em .05em .14em; margin: -.02em -.05em -.14em; }
+.fx-words .wi { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-words.fx-armed .wi { transform: translate3d(0, 112%, 0); }
+  .fx-words.fx-armed.fx-in .wi { transform: none; transition: transform .85s var(--fx-ease) calc(var(--i, 0) * 55ms); }
+}
+
+/* ── 5  Reading effects (opacity set per frame by fx-text.js / fx-scroll.js, never below the contrast floor) ── */
+.fx-lede .rw { opacity: var(--o, 1); transition: opacity .18s linear; }
+.fx-cap-list li { opacity: var(--o, 1); }
+
+/* ── 6  Timeline: the line fills with accent as you scroll. Three dot states, each with its own look:
+        ahead   = hollow, muted ring + icon   (not reached yet)
+        passed  = teal ring, teal icon        (done)
+        now     = blue filled dot, pulsing    (the "Current direction" item)
+   Each dot carries a small icon for the kind of milestone (certificate, work, lab, current learning; added by fx-scroll.js).
+   Every dot fill is SOLID (mixed with the page colour, never see-through), so the line can never show through a dot. ── */
+.fx-tl { --fx-now: #7db2ff; --fx-now-soft: color-mix(in srgb, #7db2ff 20%, var(--bg)); }      /* dark theme is the default */
+[data-theme="light"] .fx-tl { --fx-now: #1d5fd0; --fx-now-soft: color-mix(in srgb, #1d5fd0 16%, var(--bg)); }
+.fx-tl .timeline-item::before { left: calc(.75rem - 1px); top: .5rem; width: 2px; background:
+  linear-gradient(var(--accent), var(--accent)) top / 100% calc(var(--k, 0) * 100%) no-repeat, var(--line-strong); }
+.fx-tl .timeline-item::after { top: -.0625rem; width: 1.5rem; height: 1.5rem; box-sizing: border-box; background: var(--bg); border-color: var(--line-strong);
+  transition: background .4s ease, border-color .4s ease, box-shadow .4s ease; }
+.fx-tl .fx-ico { position: absolute; z-index: 1; left: 0; top: -.0625rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; pointer-events: none; color: var(--text-3); transition: color .4s ease; }
+.fx-tl .fx-ico svg { width: .875rem; height: .875rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fx-tl .timeline-item.fx-passed .fx-ico { color: var(--accent); }
+.fx-tl .timeline-item.is-current .fx-ico { color: var(--bg); }
+.fx-tl .timeline-item.fx-passed::after { background: color-mix(in srgb, var(--accent) 14%, var(--bg)); border-color: var(--accent); box-shadow: none; }
+.fx-tl .timeline-item.fx-active:not(.is-current)::after { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+.fx-tl .timeline-item.is-current::after { background: var(--fx-now); border-color: var(--fx-now); box-shadow: 0 0 0 5px var(--fx-now-soft); }
+.fx-tl .timeline-item.is-current .timeline-period { color: var(--fx-now); }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-tl .timeline-item.is-current::after { animation: fx-now 2.6s ease-out infinite; }
+  @keyframes fx-now { 0% { box-shadow: 0 0 0 3px var(--fx-now-soft); } 70%, 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--fx-now) 0%, var(--bg)); } }
+}
+
+/* ── 7  Chapter rail: dots on the right edge show where you are (wide screens with a mouse only) ─────────── */
+.fx-rail { position: fixed; z-index: 45; right: .85rem; top: 50%; translate: 0 -50%; display: none; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+.fx-rail.is-on { opacity: 1; visibility: visible; }
+.fx-rail ol { list-style: none; margin: 0; padding: .55rem .4rem; display: grid; gap: .15rem; border-radius: 999px; background: color-mix(in srgb, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+.fx-rail a { position: relative; display: block; width: 1.05rem; height: 1.05rem; border-radius: 50%; }
+.fx-rail a::before { content: ""; position: absolute; inset: .33rem; border-radius: 50%; background: var(--line-strong); transition: background .25s ease, inset .25s var(--fx-ease), box-shadow .25s ease; }
+.fx-rail a:hover::before, .fx-rail a:focus-visible::before { background: var(--text-2); inset: .26rem; }
+.fx-rail a.is-active::before { background: var(--accent); inset: .2rem; box-shadow: 0 0 0 3px var(--accent-soft); }
+.fx-rail a::after { content: attr(data-label); position: absolute; right: calc(100% + .6rem); top: 50%; translate: .4rem -50%; padding: .3rem .6rem; border-radius: .5rem; white-space: nowrap; font: 600 var(--fs-xs) / 1.2 var(--font-body, inherit); color: var(--text); background: var(--card); border: 1px solid var(--line-strong); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s ease, translate .25s var(--fx-ease); }
+.fx-rail a:hover::after, .fx-rail a:focus-visible::after { opacity: 1; translate: 0 -50%; }
+@media (min-width: 82.5rem) and (hover: hover) and (pointer: fine) { .fx-rail { display: block; } }
+
+/* ── 8  Back-to-top: a progress ring fills as the page is read (--sp is 0-100, set by fx-core.js) ───────── */
+html:not(.fx-off) .back-to-top::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--accent) calc(var(--sp, 0) * 1%), color-mix(in srgb, var(--accent) 16%, transparent) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); }
+
+/* ── 9  Tools ribbon (built from content.js skills; wraps and stands still under reduced motion) ────────── */
+.fx-marquee { position: relative; padding: var(--space-3) 0 var(--space-3) 3.25rem; border-block: 1px solid var(--line); overflow: hidden; min-height: var(--fx-marquee-h, 3.5rem); }   /* height reserved: filling it later shifts nothing */
+html:not(.js) .fx-marquee, .fx-off .fx-marquee, .fx-marquee[hidden] { display: none; }
+.fx-marquee:not(.fx-ready) { visibility: hidden; }
+.fx-marquee .fx-track { display: flex; width: max-content; gap: var(--space-2); padding-right: var(--space-2); }
+.fx-marquee ul { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; flex: none; }
+.fx-marquee li { flex: none; padding: .25rem .7rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font: 600 var(--fs-xs) / 1.3 var(--font-display, inherit); background: var(--card); white-space: nowrap; }
+.fx-marquee .fx-dup { display: none; }
+.fx-marquee .fx-view { overflow: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.fx-marquee .fx-view::-webkit-scrollbar { display: none; }
+/* the only visible control: pause / resume. While paused the strip slides by swipe, trackpad, mouse drag or arrow keys. */
+.fx-pause { position: absolute; left: .75rem; top: 50%; translate: 0 -50%; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%;
+  background: var(--card); color: var(--text-2); cursor: pointer; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.fx-pause::after { content: ""; position: absolute; inset: -.4rem; }          /* bigger touch target, same look */
+.fx-pause:hover { color: var(--accent); border-color: var(--accent-line); background: var(--card-hover); }
+.fx-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fx-pause svg { width: .75rem; height: .75rem; fill: currentColor; }
+.fx-pause .i-play, .fx-marquee.fx-manual .fx-pause .i-pause { display: none; }
+.fx-marquee.fx-manual .fx-pause .i-play { display: block; }
+.fx-marquee.fx-manual .fx-view { overflow-x: auto; cursor: grab; touch-action: pan-x pan-y; }
+.fx-marquee.fx-manual .fx-view.fx-drag { cursor: grabbing; user-select: none; }
+.fx-marquee.fx-manual .fx-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-marquee .fx-view { -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .fx-marquee .fx-dup { display: flex; }
+  .fx-marquee .fx-track { animation: fx-marquee 48s linear infinite; }
+  .fx-marquee:hover .fx-track, .fx-marquee:focus-within .fx-track, .fx-marquee.fx-paused .fx-track { animation-play-state: paused; }
+  .fx-marquee.fx-manual .fx-track { animation: none; transform: none; }
+  @media (min-width: 80rem) and (hover: hover) and (pointer: fine) {
+    .fx-marquee:hover:not(:focus-within):not(.fx-paused) .fx-track { animation-play-state: running; }   /* a click pauses; hovering alone does not */
+    .fx-marquee .fx-view { cursor: pointer; }
+    .fx-marquee.fx-manual .fx-view { cursor: grab; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-pause { display: none; }
+  .fx-marquee { padding-left: 0; }
+  .fx-marquee .fx-track { width: auto; flex-wrap: wrap; justify-content: center; padding: 0 var(--space-4); }
+  .fx-marquee ul { flex-wrap: wrap; justify-content: center; }
+}
+
+/* ── 10  Pointer effects: card glow, magnetic buttons, hero light (vars set by fx-pointer.js) ─────────────── */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fx-glow { position: relative; }
+  .fx-glow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%); }
+  .fx-glow:hover::after { opacity: 1; }
+  .fx-mag { translate: var(--tx, 0px) var(--ty, 0px); transition: translate .25s var(--fx-ease); }
+  .fx-hero-light::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--hl, 0); transition: opacity .4s ease;
+    background: radial-gradient(26rem circle at var(--hx, 50%) var(--hy, 30%), color-mix(in srgb, var(--accent) 11%, transparent), transparent 60%); }
+}
+
+/* ── 11  Section rhythm: alt sections fade their edge in as they arrive (no transform: keeps layout stable) ── */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .js:not(.fx-off) .focus-band-items li { animation: fx-fade linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+
+/* ── Print: effects off ────────────────────────────────────────────────────────────────────────────────── */
+@media print { .fx-aurora, .fx-rail, .fx-marquee { display: none !important; } }
+}

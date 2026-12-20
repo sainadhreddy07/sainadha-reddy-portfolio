@@ -11,7 +11,7 @@
   const daysLeft = (p) => { const n = new Date(); return Math.round((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); };   // calendar days in the visitor's local date; DST-safe
   const upcoming = () => exams.map((e) => ({ name: e.name, n: daysLeft(e.p) })).filter((e) => e.n >= 0).sort((a, b) => a.n - b.n);
   if (!upcoming().length) return;
-  const el = (t, c, x, a) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (a) for (const k in a) n.setAttribute(k, a[k]); return n; };
+  const { el } = window.PF;
   const line1 = (n) => (n === 0 ? 'Cert Exam Day!' : `${n} day${n === 1 ? '' : 's'} left`);
   const w = el('aside', 'cdw', undefined, { 'aria-label': 'Certification exam countdown. Drag to move, or use the arrow keys.', tabindex: '0' });
   const pill = el('button', 'cdw-pill', undefined, { type: 'button', 'aria-label': 'Expand exam countdown', 'aria-expanded': 'false', 'aria-controls': 'cdw-card' });

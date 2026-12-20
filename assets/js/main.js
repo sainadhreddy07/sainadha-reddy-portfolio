@@ -17,19 +17,8 @@
   const content = window.PORTFOLIO_CONTENT || {};
   const site = content.site || {};
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
-
-  /* 1 ── HELPERS ───────────────────────────────────────────────────────── */
-
-  /** el('div', 'class-a class-b', 'text', { attr: 'value' }) → HTMLElement */
-  const el = (tag, className, text, attrs) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined && text !== null) node.textContent = text;
-    if (attrs) Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
-    return node;
-  };
+  /* 1 ── HELPERS (shared: assets/js/core.js) ─────────────────────────────── */
+  const { $, $$, el } = window.PF;
 
   /** Dummy values (REPLACE_…, your.mail.id, 9999999999) still render, but the browser console
       warns about each one, so you can see what is left to replace before publishing. */

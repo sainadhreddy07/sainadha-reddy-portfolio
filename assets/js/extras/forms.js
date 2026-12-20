@@ -5,9 +5,8 @@
   'use strict';
   const site = (window.PORTFOLIO_CONTENT || {}).site || {};
   const okForm = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && ((x.hostname === 'docs.google.com' && x.pathname.startsWith('/forms/')) || x.hostname === 'forms.gle'); } catch (_) { return false; } };
-  { const m = /[?&]popup=(lift|invert|off)\b/.exec(location.search); if (m) document.documentElement.setAttribute('data-popup', m[1]); }   // preview switch for the pop-up look (see R36 in extras.css)
   const layout = document.getElementById('contact-layout'); if (!layout) return;
-  const el = (t, c, x, a) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (a) for (const q in a) n.setAttribute(q, a[q]); return n; };
+  const { el } = window.PF;
   const svg = (d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', '22'); s.setAttribute('height', '22'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s; };
   const ICON = 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM9 11h6M9 14h3';   // chat bubble
   const embed = (u) => { const x = new URL(u); if (x.hostname === 'docs.google.com') x.searchParams.set('embedded', 'true'); return x.href; };
@@ -29,9 +28,10 @@
   const out = el('a', 'btn btn-quiet frm-out', 'Open in a new tab ↗', { href: defs[0].url, target: '_blank', rel: 'noopener noreferrer' });
   dlg.append(head, body, hint, out); document.body.append(dlg);
   let timer = 0, opener = null;
-  const close = () => dlg.close(); x.addEventListener('click', close);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => { clearTimeout(timer); body.replaceChildren(); hint.textContent = ''; dlg.classList.remove('is-native'); document.documentElement.classList.remove('res-open'); if (opener) opener.focus(); });
+  const close = window.PF.wireDialog(dlg, {
+    closeBtn: x, getOpener: () => opener, lockClass: 'res-open',
+    onClose: () => { clearTimeout(timer); body.replaceChildren(); hint.textContent = ''; dlg.classList.remove('is-native'); }
+  });
 
   function nativeForm(d) {
     const f = el('form', 'cf', undefined, { novalidate: '', autocomplete: 'on' });

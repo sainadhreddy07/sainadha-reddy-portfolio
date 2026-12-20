@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chinta Rama Sainadha Reddy | Infrastructure &amp; Cloud Automation</title>
   <meta name="description" content="Chinta Rama Sainadha Reddy — infrastructure, cloud, Terraform, and automation portfolio.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8ye+8MZlkHEyTkVnN4SzoBjr4UjXXPMH/ZawpRrMdAo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://sainadh.goatcounter.com; connect-src 'self' https://docs.google.com https://sainadh.goatcounter.com; frame-src 'self' https://docs.google.com https://forms.gle https://www.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
-  <!-- CSP: if you ever edit the small inline <script> below (theme boot), its hash above must be regenerated: python3 tools/csp-hash.py -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8ye+8MZlkHEyTkVnN4SzoBjr4UjXXPMH/ZawpRrMdAo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://sainadh.goatcounter.com; connect-src 'self' https://docs.google.com https://sainadh.goatcounter.com; frame-src 'self' https://docs.google.com https://forms.gle https://www.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
+  <!-- CSP: if you ever edit the small inline <script> below (theme boot), its hash above must be regenerated: python tools/csp-hash.py -->
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
 
   <meta property="og:title" content="Chinta Rama Sainadha Reddy | Infrastructure &amp; Cloud Automation">
@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Chinta Rama Sainadha Reddy | Infrastructure &amp; Cloud Automation">
   <meta name="twitter:description" content="Enterprise IT experience and hands-on infrastructure automation across Azure, AWS, and Google Cloud.">
   <meta name="twitter:image" content="https://sainadhreddy07.github.io/sainadha-reddy-portfolio/assets/img/og.jpg">
-  <meta name="build" content="portfolio-v3.4">
+  <meta name="build" content="portfolio-v4.0-arch">
   <link rel="canonical" href="https://sainadhreddy07.github.io/sainadha-reddy-portfolio/">
   <meta property="og:url" content="https://sainadhreddy07.github.io/sainadha-reddy-portfolio/">
   <meta name="author" content="Chinta Rama Sainadha Reddy">
@@ -32,11 +32,9 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
 
-  <!-- Fonts: optional. If blocked or offline, the system font stack in styles.css is used. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" id="gfonts" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" media="print">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"></noscript>
+  <!-- Fonts are self-hosted (assets/fonts, SIL OFL licence files alongside): no third-party font requests. If a file fails to load, the system font stack in styles.css takes over. -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Runs before first paint: marks JS as available (enables reveal animations) and applies the saved theme, so there is no dark→light flash. -->
   <script>
@@ -52,6 +50,9 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/extras.css">
+  <!-- Motion layer (optional): delete this line and the four assets/js/fx scripts below and the site is the plain v2 site. Add ?fx=off to the address to compare. -->
+  <link rel="stylesheet" href="assets/css/fx.css">
+  <script defer src="assets/js/core.js"></script>
   <script defer src="assets/js/content.js"></script>
   <script defer src="assets/js/main.js"></script>
   <script defer src="assets/js/extras/labs.js"></script>
@@ -68,6 +69,10 @@
   <script data-goatcounter="https://sainadh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script defer src="assets/js/extras/footer.js"></script>
   <script defer src="assets/js/extras/polish.js"></script>
+  <script defer src="assets/js/fx/fx-core.js"></script>
+  <script defer src="assets/js/fx/fx-text.js"></script>
+  <script defer src="assets/js/fx/fx-scroll.js"></script>
+  <script defer src="assets/js/fx/fx-pointer.js"></script>
 
   <script type="application/ld+json">
   {
@@ -177,6 +182,8 @@
         </ul>
       </div>
     </section>
+    <!-- Tools ribbon (motion layer): filled by assets/js/fx/fx-scroll.js from content.js; hidden without JavaScript and with ?fx=off. -->
+    <section class="fx-marquee" aria-label="Platforms and tools I work with"><div class="fx-track"></div></section>
 
     <!-- ═════════════ ABOUT ═════════════ -->
     <section class="section" id="about" aria-labelledby="about-title">
@@ -208,7 +215,7 @@
             <h2 id="professional-life-title">What I can do, <span class="muted-text">and how I work.</span></h2>
           </div>
         </header>
-        <article class="card card-panel capabilities" id="capabilities" data-reveal></article>
+        <article class="card card-panel capabilities" id="capabilities" data-reveal></article><!--prerender:capabilities--><noscript><h3>Infrastructure delivery and operational discipline</h3><p>My capabilities come from a mix of enterprise delivery work and independent hands-on practice, and they carry across cloud providers rather than any one environment.</p><ul><li>Deploy and maintain cloud infrastructure resources, with the deepest working knowledge in Azure and growing hands-on practice in AWS and Google Cloud.</li><li>Run structured change, incident, and service-request workflows end to end — raising, reviewing, approving, and documenting.</li><li>Coordinate maintenance windows and operational changes against established processes, with attention to what could go wrong before it does.</li><li>Apply that same structured instinct to Terraform and pipeline design: repeatable steps over one-off fixes.</li></ul></noscript><!--/prerender:capabilities-->
       </div>
     </section>
 
@@ -220,7 +227,7 @@
           <h2 id="journey-title">Building knowledge <span class="muted-text">through practice.</span></h2>
           <p class="section-intro">A growing record of the foundations, delivery experience, and practical work shaping my direction in infrastructure and automation.</p>
         </div>
-        <ol class="timeline" id="journey-list" aria-label="Learning and engineering journey"></ol>
+        <ol class="timeline" id="journey-list" aria-label="Learning and engineering journey"></ol><!--prerender:journey-list--><noscript><ol><li><strong>MAR 2022</strong> Cloud fundamentals — Azure AZ-900. Established a foundation in cloud concepts, Azure services, identity, governance, and cloud architecture basics.</li><li><strong>JUL 2022 – MAR 2023</strong> Machine Learning &amp; Python internship — Technical Hub. A 10-month internship during my final year of B.Tech, applying Python and cloud fundamentals to machine learning workflows alongside my academic project work.</li><li><strong>FEB 2024</strong> Networking foundation — Cisco CCNA. Built a structured base in routing, switching, IP connectivity, subnetting, and network operations.</li><li><strong>ENTERPRISE IT</strong> Cloud delivery support and ITSM operations. Gained experience in enterprise infrastructure support, Azure resource deployment activities, ServiceNow workflows, and controlled maintenance changes.</li><li><strong>MULTI-CLOUD LABS</strong> Terraform across Azure, AWS, and Google Cloud. Built and deployed provider-specific infrastructure stacks, modular configurations, remote state, and federated pipeline authentication.</li><li><strong>AUTOMATION ENVIRONMENT</strong> RHEL 10 self-hosted GitHub Actions runner. Set up a local Linux runner and installed Terraform and cloud CLIs to practise infrastructure deployment from a self-hosted environment.</li><li><strong>CURRENT DIRECTION</strong> Containers, orchestration, and scripting. Developing Docker, Kubernetes, and Python scripting skills while exploring deployment patterns across Jenkins and pipeline platforms.</li></ol></noscript><!--/prerender:journey-list-->
       </div>
     </section>
 
@@ -235,7 +242,7 @@
           <p class="section-intro">The platforms, infrastructure tools, delivery systems, identity models, and technical foundations I have worked with in delivery activities and hands-on labs — including what I'm still actively building toward.</p>
         </header>
 
-        <div class="skills-grid" id="skills-grid"></div>
+        <div class="skills-grid" id="skills-grid"></div><!--prerender:skills-grid--><noscript><h3>Cloud platforms</h3><p>Provider-specific services and infrastructure components.</p><ul><li><strong>Azure</strong>: Resource groups, VNets, subnets, NSGs, Linux VMs, Load Balancer, Storage Accounts and Blob containers, Key Vault, managed disks, snapshots, backup, RBAC, and Entra ID / OIDC authentication.</li><li><strong>AWS</strong>: VPCs, public and private subnets, EC2, Application Load Balancers, NAT Gateways, S3, IAM roles and trust policies, OIDC federation, VPC peering, and SSM-managed instances.</li><li><strong>Google Cloud</strong>: VPC networks, subnets, Compute Engine, Cloud Storage, service accounts, IAM permissions, Workload Identity Pools and Providers, and GCS remote state.</li></ul><h3>Infrastructure as Code</h3><p>Declarative infrastructure and reusable configuration.</p><ul><li><strong>Terraform</strong>: HCL, providers, version constraints, variables and tfvars, outputs, remote backends, state management, reusable and nested modules, plan / apply / destroy workflows, and configurable resource counts.</li><li><strong>Configuration design</strong>: Provider-specific folder structures, shared input patterns, module boundaries for network / compute / security components, and separation of infrastructure code from pipeline configuration.</li></ul><h3>CI/CD and source control</h3><p>Automated infrastructure delivery and version management.</p><ul><li><strong>GitHub Actions</strong>: Workflow dispatch, reusable workflow calls, job dependencies, variables and secrets, OIDC permissions, plan artifacts, concurrency, and deployment / destroy operations.</li><li><strong>Azure Pipelines</strong>: YAML pipelines, stages and jobs, parameters, variable groups, service connections, Terraform init / plan / apply, and multi-cloud pipeline orchestration.</li><li><strong>Jenkins and Git</strong>: Jenkins pipeline execution, Jenkinsfiles, Git branching and commits, Azure Repos, and GitHub repositories.</li></ul><h3>Identity and access</h3><p>Federated workload identity and cloud permissions.</p><ul><li><strong>Azure</strong>: Microsoft Entra ID, Azure RBAC, workload identity federation, service principals, and federated service connections.</li><li><strong>AWS</strong>: IAM users and roles, permission policies, trust relationships, OIDC identity providers, and role assumption for CI/CD workflows.</li><li><strong>Google Cloud</strong>: IAM service accounts, roles and permissions, Workload Identity Pools and Providers, and federated access for deployment pipelines.</li></ul><h3>Systems and networking</h3><p>Linux environments and core networking concepts.</p><ul><li><strong>Linux and RHEL</strong>: RHEL 10, package management, services and systemd, shell usage, Git, Terraform CLI, Azure CLI, AWS CLI, Google Cloud CLI, and self-hosted runner administration.</li><li><strong>Networking</strong>: TCP/IP, OSI model, IPv4 addressing, subnetting, VLANs, routing and switching, DNS, ARP, load balancing, and network security rules.</li></ul><h3>Currently developing</h3><p>What I’m actively building toward next.</p><ul><li><strong>Docker</strong>: Container images and runtime workflows.</li><li><strong>Kubernetes</strong>: Workloads, services, and orchestration patterns.</li><li><strong>Python</strong>: Scripting infrastructure automation.</li><li><strong>Jenkins</strong>: Exploring other deployment methods.</li></ul></noscript><!--/prerender:skills-grid-->
       </div>
     </section>
 
@@ -249,7 +256,7 @@
           </div>
           <p class="section-intro">Completed credentials and the next certifications on my learning plan.</p>
         </header>
-        <div class="cert-grid" id="cert-grid"></div>
+        <div class="cert-grid" id="cert-grid"></div><!--prerender:cert-grid--><noscript><h3>Holding</h3><ul><li>Microsoft Certified: Azure Fundamentals (AZ-900 · Mar 2022)</li><li>Cisco Certified Network Associate (CCNA · Feb 2024 to Feb 2027)</li><li>HashiCorp Certified: Terraform Associate (004) (Dec 2026 to Dec 2028)</li></ul><h3>Planned</h3><ul><li>Microsoft Certified: Azure Administrator (AZ-104 · 2027)</li><li>AWS Certified Solutions Architect – Associate (SAA-C03 · 2027)</li></ul></noscript><!--/prerender:cert-grid-->
       </div>
     </section>
 
@@ -273,7 +280,7 @@
             </div>
           </div>
           <div class="deck-viewport" id="deck-viewport" role="region" tabindex="0" aria-label="Lab slides. Use the left and right arrow keys, or swipe.">
-            <div class="project-list" id="project-list"></div>
+            <div class="project-list" id="project-list"></div><!--prerender:project-list--><noscript><article><h3>Two-Region AWS platform with Terraform and GitHub OIDC</h3><p>MULTI-REGION INFRASTRUCTURE · AWS</p><p>Built a two-Region AWS topology for Mumbai (ap-south-1) and Singapore (ap-southeast-1) from a single reusable Terraform regional module, instantiated twice through aliased providers. Each Region has its own VPC, public and private subnets across two Availability Zones, an internet-facing and an internal Application Load Balancer, and private EC2 nodes serving a small HTTP app with a /health endpoint. Deployment runs through GitHub Actions using IAM OIDC federation, so no long-lived AWS access key is stored.</p><ul><li>Reused one regional module for both Regions through aliased AWS providers, and exposed capacity and cost as variables (instance_count_per_region, nat_per_az).</li><li>Connected the Regions with cross-Region VPC peering: requester and accepter, DNS resolution over the peering, and private routes in both directions, switched by enable_cross_region_peering.</li><li>Kept compute private and reached it through AWS Systems Manager Session Manager (instance profile with AmazonSSMManagedInstanceCore) instead of opening SSH.</li><li>Secured remote state in S3 with versioning, server-side encryption, a public access block, a TLS-only bucket policy and native state locking.</li><li>Added optional Route 53 latency or failover records, and documented availability exercises, an architecture write-up and a cost checklist, because NAT gateways and load balancers are billable.</li></ul><p>Terraform, AWS, Multi-region, VPC Peering, ALB, OIDC, S3 Remote State, GitHub Actions, Systems Manager</p><p><a href="https://github.com/sainadhreddy07/aws-multi-region-terraform-lab">View AWS multi-region repository</a></p></article><article><h3>Two-Region GCP platform with Workload Identity Federation</h3><p>MULTI-REGION INFRASTRUCTURE · GOOGLE CLOUD</p><p>Rebuilt the AWS lab design on Google Cloud for Mumbai (asia-south1) and Singapore (asia-southeast1) to compare the two platforms directly. GCP VPC networks are global, so the lab deliberately uses two separate custom-mode VPCs joined by VPC Network Peering, which keeps the same regional isolation model as AWS. Each Region has a managed instance group of two VMs, a regional external and a regional internal Application Load Balancer, and Cloud NAT. GitHub Actions authenticates through OIDC, Workload Identity Federation and service-account impersonation, so no service-account key is stored.</p><ul><li>Worked through the main AWS and GCP networking difference, a global VPC against a regional one, and designed around it with two peered VPCs.</li><li>Provisioned the proxy-only subnet that regional Application Load Balancers require, shared by the external and internal load balancers in each Region.</li><li>Wrote firewall rules for load-balancer proxies, health checks, IAP-based SSH and private peer-to-peer traffic, and gave the VMs dedicated service accounts with no project roles at runtime.</li><li>Stored state in a GCS bucket with object versioning and native locking, and bootstrapped the federation and state bucket with a one-time setup script.</li><li>Documented resilience exercises (stopping an instance, isolating one Region), plus architecture, cost-control and troubleshooting notes.</li></ul><p>Terraform, GCP, Multi-region, Workload Identity Federation, Cloud NAT, VPC Peering, GCS Remote State, GitHub Actions</p><p><a href="https://github.com/sainadhreddy07/gcp-multi-region-terraform-lab">View GCP multi-region repository</a></p></article><article><h3>Multi-cloud Terraform with GitHub Actions and Azure Pipelines</h3><p>MULTI-CLOUD · GITHUB ACTIONS &amp; AZURE PIPELINES</p><p>Built the same pattern, a load-balanced Linux web backend, on Azure, AWS and Google Cloud, and deployed it with independent GitHub Actions workflows (plan, apply, destroy) and a unified Azure DevOps pipeline. Each cloud keeps its own remote state and authenticates through federated identity instead of stored keys. The repository maps each concept across the clouds, for example VNet, VPC and VPC network, or NSG, security group and firewall rule, and documents where the platforms genuinely differ.</p><ul><li>Gave each cloud a stack of the same shape (network, security, compute and load-balancer modules) so the three can be compared like for like.</li><li>Kept root configurations as wiring only, with environment values supplied as variables and no defaults hidden in the code.</li><li>Made deployment an explicit manual choice: a normal git push does not deploy, because the lab creates billable resources.</li><li>Used federated identity for every cloud: OIDC from GitHub Actions, and workload identity federation or OIDC service connections from Azure DevOps.</li><li>Reused existing remote state backends (Azure Storage with Entra ID authentication, S3 with native locking, GCS) under separate state paths, so earlier labs were not overwritten.</li></ul><p>Terraform, Azure, AWS, GCP, Modules, GitHub Actions, Azure Pipelines, OIDC, Remote State</p><p><a href="https://github.com/sainadhreddy07/multi-cloud-terraform-lab-gha">View multi-cloud repository</a></p></article><article><h3>Multi-cloud with nested modules, templated pipelines and a self-hosted runner</h3><p>MULTI-CLOUD · NESTED MODULES &amp; TEMPLATED PIPELINES</p><p>Extended the multi-cloud build into a deeper module hierarchy and rebuilt the pipelines around it. Every cloud stack has nested network, security, compute (Linux and Windows VM) and load-balancer modules, composed by a thin root configuration. GitHub Actions has per-cloud workflows plus a unified workflow with cloud and operation selectors that can also be called as a reusable workflow. Azure Pipelines uses one parent pipeline with a deploy toggle per cloud and one stage template per provider. A RHEL host was registered as a GitHub Actions self-hosted runner and an Azure DevOps agent for test jobs.</p><ul><li>Organised each cloud stack into nested modules (network, security, compute/linux-vm and windows-vm, load-balancer) so one root file only wires components together.</li><li>Built a unified GitHub Actions workflow with cloud (all, Azure, AWS, GCP) and operation (plan, apply, destroy) inputs, available through workflow_dispatch and as a reusable workflow through workflow_call.</li><li>Added a concurrency group per cloud state, without cancelling a running job, so two runs cannot change the same Terraform state at the same time.</li><li>Structured Azure Pipelines as a parent pipeline with boolean deploy parameters and a stage template per provider, driven by the same plan, apply and destroy operation.</li><li>Ran test jobs on the self-hosted RHEL runner and Azure DevOps agent to confirm the host and the installed tooling (Terraform, Git, Azure CLI, AWS CLI, Google Cloud CLI).</li></ul><p>Terraform, Nested Modules, Azure, AWS, GCP, GitHub Actions, Azure Pipelines, Self-hosted runner, RHEL</p><p><a href="https://github.com/sainadhreddy07/multi-cloud-terraform-gha-nm">View nested-modules repository</a></p></article></noscript><!--/prerender:project-list-->
           </div>
           <div class="deck-dots" id="deck-dots"></div>
         </div>
@@ -291,7 +298,7 @@
           </div>
           <p class="section-intro">Independent products and tools I build in my own time — a different kind of practice from infrastructure labs, but the same habit of building and shipping.</p>
         </header>
-        <div class="side-grid" id="side-grid"></div>
+        <div class="side-grid" id="side-grid"></div><!--prerender:side-grid--><noscript><article><h3>JARVIS — Personal AI Assistant (In development)</h3><p>A voice-first personal AI assistant that I run on my own machine. It listens for spoken commands, checks who is speaking, works out what I mean even when a command is vague or negated, and answers back in a custom voice. It is a Python application with a local-first pipeline: speech-to-text, voice verification, memory and context, decision engines linked by an event bus, and a locally run text-to-speech model. A private, long-running build rather than a published product.</p></article><article><h3>Personal Goal Tracker (In development)</h3><p>An offline-first goal and habit tracker, built under the LivSahaj product name. It lets you set goals and track habits and daily progress entirely on your own device, with no account needed for the free tier. It is a single-page web app (one HTML file) with a service worker and web manifest so it can load without a connection, hosted on GitHub Pages.</p><p><a href="https://sainadhreddy07.github.io/Goal-Tracker/app.html">Open the live demo</a></p></article></noscript><!--/prerender:side-grid-->
       </div>
     </section>
 

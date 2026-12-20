@@ -1,0 +1,24 @@
+name: checks
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Static content copy is up to date
+        run: node tools/prerender.mjs --check
+      - name: Install test tools
+        run: |
+          npm install --no-save axe-core
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Motion layer (effects, fx=off, reduced motion, no-JS)
+        run: python tests/fx.py
+      - name: Smoke, pop-ups and accessibility
+        run: python tests/smoke.py

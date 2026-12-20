@@ -19,7 +19,7 @@
       if (t.closest('.map-dlg') && t.matches('a')) return send('map-open-in-google-maps', 'Open in Google Maps');
       if (href.startsWith('mailto:')) return send('click-email', 'Clicked the email address');
       if (href.startsWith('tel:')) return send('click-phone', 'Clicked the phone number');
-      if (t.matches('.res-btn,.res-main')) {
+      if (t.matches('.res-btn')) {
         const label = (t.getAttribute('aria-label') || t.textContent || '').trim().toLowerCase();
         const key = /download/.test(label) ? 'download' : /share/.test(label) ? 'share' : /view|r[eé]sum[eé]/.test(label) ? 'view' : label.replace(/\W+/g, '-');
         return send('resume-' + key, 'Résumé: ' + key);
