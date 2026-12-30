@@ -382,6 +382,13 @@ button { font: inherit; color: inherit; }
 .focus-band-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-3) var(--space-5); }
 .focus-band-items li { display: flex; gap: var(--space-3); color: var(--text-2); font-size: var(--fs-sm); line-height: 1.5; }
 .focus-band-items li::before { content: ""; flex: none; width: .375rem; height: .375rem; margin-top: .5rem; border-radius: 50%; background: var(--accent); }
+/* wrapping adapts to the room: lines are always balanced; "multi-cloud" never splits at its hyphen.
+   One column (phones) uses the full width. Two or more columns (tablet, laptop, large monitor) cap each item's width,
+   so every item breaks into the same lines instead of some fitting on one line and some on two. */
+.focus-band-items { container-type: inline-size; }
+.focus-band-items li > span { text-wrap: balance; }
+.nw { white-space: nowrap; }
+@container (min-width: 27.5rem) { .focus-band-items li > span { max-inline-size: 27ch; } }
 @media (min-width: 48rem) and (pointer: fine), (min-width: 64.0625rem) { .focus-band-inner { grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: var(--space-5); } }
 
 /* 7 ── ABOUT / PROFESSIONAL LIFE / JOURNEY ───────────────────────────────── */
@@ -455,6 +462,7 @@ button { font: inherit; color: inherit; }
   .accordion-cols .accordion-item + .accordion-item { border-top: 0; }
   .accordion-cols .accordion-item { border-top: 1px solid var(--line); }
   .accordion-cols .accordion-item:nth-child(-n+2) { border-top: 0; }
+  .accordion-cols .accordion-item:nth-child(n+3) { border-top: 1px solid var(--line); }   /* line above the second row (the rule above had removed it) */
 }
 
 .certifications { margin-top: var(--space-8); }

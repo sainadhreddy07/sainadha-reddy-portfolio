@@ -80,6 +80,11 @@ window.PORTFOLIO_CONTENT = {
       description: 'Set up a local Linux runner and installed Terraform and cloud CLIs to practise infrastructure deployment from a self-hosted environment.'
     },
     {
+      period: 'DEC 2026',
+      title: 'Infrastructure as Code — Terraform Associate',
+      description: 'Validated Terraform fundamentals — providers, state, modules, and the plan / apply / destroy workflow — through HashiCorp’s Terraform Associate (004) certification.'
+    },
+    {
       period: 'CURRENT DIRECTION',
       title: 'Containers, orchestration, and scripting',
       description: 'Developing Docker, Kubernetes, and Python scripting skills while exploring deployment patterns across Jenkins and pipeline platforms.'
@@ -150,7 +155,7 @@ window.PORTFOLIO_CONTENT = {
     { state: 'Holding', items: [
       { name: 'Microsoft Certified: Azure Fundamentals', meta: 'AZ-900 · Mar 2022' },
       { name: 'Cisco Certified Network Associate', meta: 'CCNA · Feb 2024 to Feb 2027' },
-      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'Dec 2026 to Dec 2028' }
+      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'HCTAO-004 · Dec 2026 to Dec 2028' }
     ]},
     // { state: 'Scheduled', items: [
     //   { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'Dec 2026', date: '2026-12-10' }   // date = exam day, 'YYYY-MM-DD'. Countdown (days) shows for Scheduled items only
