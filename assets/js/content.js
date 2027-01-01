@@ -153,15 +153,16 @@ window.PORTFOLIO_CONTENT = {
   /* ── Certifications (state: holding | scheduled | planned) ───────── */
   certifications: [
     { state: 'Holding', items: [
-      { name: 'Microsoft Certified: Azure Fundamentals', meta: 'AZ-900 · Mar 2022' },
+      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'HCTAO-004 · Dec 2026 to Dec 2028' },
       { name: 'Cisco Certified Network Associate', meta: 'CCNA · Feb 2024 to Feb 2027' },
-      { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'HCTAO-004 · Dec 2026 to Dec 2028' }
+      { name: 'Microsoft Certified: Azure Fundamentals', meta: 'AZ-900 · Mar 2022' }
     ]},
     // { state: 'Scheduled', items: [
     //   { name: 'HashiCorp Certified: Terraform Associate (004)', meta: 'Dec 2026', date: '2026-12-10' }   // date = exam day, 'YYYY-MM-DD'. Countdown (days) shows for Scheduled items only
     // ]},
     { state: 'Planned', items: [
       { name: 'Microsoft Certified: Azure Administrator', meta: 'AZ-104 · 2027' },
+      { name: 'GitHub Actions', meta: 'GH-200 · 2027' },
       { name: 'AWS Certified Solutions Architect – Associate', meta: 'SAA-C03 · 2027' }
     ]}
   ],
